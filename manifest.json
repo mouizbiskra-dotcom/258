@@ -1,0 +1,16 @@
+{
+  "name": "MYDOC - منصة حجز المواعيد الطبية",
+  "short_name": "MYDOC",
+  "description": "منصة حجز مواعيد الأطباء وإدارة العيادات",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#004ac6",
+  "background_color": "#f8f9ff",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    { "src": "images/logo.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "images/logo.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

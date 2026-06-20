@@ -1,0 +1,1988 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="pageTitle">MYDOC - منصة حجز المواعيد الطبية</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#004ac6">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="MYDOC">
+  <link rel="apple-touch-icon" href="images/logo.png">
+  <link rel="stylesheet" href="style.css?v=29">
+  <link rel="stylesheet" href="stitch-theme.css?v=3">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<div class="header" id="header-info" style="display:none;">
+  <div class="header-left">
+    <h1><img src="images/logo.png" alt="MYDOC" class="header-logo"><span>MYDOC</span></h1>
+  </div>
+  <div class="header-right">
+    <span class="header-role" id="header-role"></span>
+    <span class="header-name" id="header-name"></span>
+    <button class="btn-icon" onclick="openSettings()" title="الإعدادات" data-i18n-title="settings"><i class="fas fa-cog"></i></button>
+    <button class="btn-logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> <span data-i18n="navLogout">خروج</span></button>
+  </div>
+</div>
+
+<div class="container" id="main-container">
+
+<!-- ============ LOGIN ============ -->
+<div class="dashboard active" id="auth-page">
+  <div class="auth-page">
+    <div class="auth-deco" aria-hidden="true">
+      <span class="deco-1">vital_signs</span>
+      <span class="deco-2">stethoscope</span>
+      <span class="deco-3">pill</span>
+    </div>
+    <main class="auth-main">
+      <header class="auth-brand">
+        <div class="auth-logo-wrap"><img src="images/logo.png" alt="MYDOC"></div>
+        <p class="auth-welcome">مرحباً بك مجدداً. يرجى تسجيل الدخول لحجز موعدك.</p>
+      </header>
+      <div class="auth-card clinical-card">
+      <form id="login-form">
+        <div class="form-group">
+          <label><i class="fas fa-envelope"></i> <span data-i18n="email">البريد الإلكتروني</span></label>
+          <input type="text" id="login-email" required placeholder="example@mail.com" data-i18n-placeholder="placeholderEmail" dir="ltr">
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-lock"></i> <span data-i18n="password">كلمة المرور</span></label>
+          <input type="password" id="login-password" required placeholder="••••••••" data-i18n-placeholder="placeholderPassword" dir="ltr">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block btn-lg" data-i18n="login">تسجيل الدخول</button>
+      </form>
+      </div>
+      <section class="auth-register-section">
+        <div class="auth-divider"><span>ليس لديك حساب؟</span></div>
+        <div class="auth-links">
+          <a href="#" onclick="showPatientRegister(); return false;" class="auth-link" data-i18n="loginAsPatient">سجل كمريض</a>
+          <a href="#" onclick="showDoctorRegister(); return false;" class="auth-link" data-i18n="loginAsDoctor">سجل كطبيب</a>
+          <a href="#" onclick="showClinicRegister(); return false;" class="auth-link" data-i18n="loginAsClinic">سجل كعيادة</a>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- ============ PATIENT REGISTER ============ -->
+<div class="dashboard" id="patient-register-page">
+  <div class="auth-page">
+    <main class="auth-main">
+      <header class="auth-brand">
+        <div class="auth-logo"><i class="fas fa-user-plus"></i></div>
+        <p class="auth-welcome" data-i18n="createPatientAccount">إنشاء حساب جديد كمريض</p>
+      </header>
+      <div class="auth-card">
+      <form id="patient-register-form">
+        <div class="form-group">
+          <label><i class="fas fa-user"></i> <span data-i18n="fullName">الاسم الكامل</span></label>
+          <input type="text" id="preg-name" required data-i18n-placeholder="name">
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-envelope"></i> <span data-i18n="email">البريد الإلكتروني</span></label>
+          <input type="email" id="preg-email" required data-i18n-placeholder="placeholderEmail">
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-lock"></i> <span data-i18n="password">كلمة المرور</span></label>
+          <input type="password" id="preg-password" required data-i18n-placeholder="placeholderPassword">
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-phone"></i> <span data-i18n="phoneOptional">رقم الهاتف (اختياري)</span></label>
+          <input type="tel" id="preg-phone" data-i18n-placeholder="phone">
+        </div>
+          <button type="submit" class="btn btn-primary btn-block btn-lg" data-i18n="register"><i class="fas fa-check-circle"></i> تسجيل</button>
+        </form>
+        <div class="auth-links">
+          <a href="#" onclick="showLoginForm(); return false;" class="auth-link"><span data-i18n="haveAccountLogin">لديك حساب؟ تسجيل الدخول</span></a>
+      </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ============ DOCTOR REGISTER ============ -->
+<div class="dashboard" id="doctor-register-page">
+  <div class="auth-page">
+    <main class="auth-main auth-main-scroll">
+      <header class="auth-brand">
+        <div class="auth-logo"><i class="fas fa-user-md"></i></div>
+        <p class="auth-welcome" data-i18n="joinMYDOC">انضم إلى منصة MYDOC</p>
+      </header>
+      <div class="auth-card">
+      <form id="doctor-register-form" enctype="multipart/form-data">
+        <div class="form-group">
+          <label><i class="fas fa-user"></i> <span data-i18n="fullName">الاسم الكامل</span></label>
+          <input type="text" id="dreg-name" required data-i18n-placeholder="name">
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-stethoscope"></i> <span data-i18n="specialization">التخصص</span></label>
+          <input type="text" id="dreg-specialization" required placeholder="قلب، عظام، أطفال..." data-i18n-placeholder="placeholderSpecialization">
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-phone"></i> <span data-i18n="phone">رقم الهاتف</span></label>
+          <input type="tel" id="dreg-phone" required data-i18n-placeholder="phone">
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-envelope"></i> <span data-i18n="email">البريد الإلكتروني</span></label>
+          <input type="email" id="dreg-email" required data-i18n-placeholder="placeholderEmail">
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-lock"></i> <span data-i18n="password">كلمة المرور</span></label>
+          <input type="password" id="dreg-password" required data-i18n-placeholder="placeholderPassword">
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-map-marker-alt"></i> <span data-i18n="city">المدينة</span></label>
+          <input type="text" id="dreg-city" placeholder="الجزائر، وهران، قسنطينة..." data-i18n-placeholder="placeholderCity">
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-clinic-medical"></i> <span data-i18n="clinic">معلومات العيادة</span></label>
+          <textarea id="dreg-clinic" placeholder="عنوان العيادة، مواعيد العمل..." style="min-height:60px;" data-i18n-placeholder="placeholderClinic"></textarea>
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-info-circle"></i> <span data-i18n="description">وصف مختصر</span></label>
+          <textarea id="dreg-desc" placeholder="خبراتك، مؤهلاتك..." style="min-height:60px;" data-i18n-placeholder="placeholderBio"></textarea>
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-certificate"></i> <span data-i18n="certificateProof">شهادة إثبات (صورة الهوية أو الرخصة)</span></label>
+          <input type="file" id="dreg-document" required accept=".pdf,.jpg,.jpeg,.png">
+          <small class="form-hint" data-i18n="certHint">PDF, JPG, PNG - ملف واحد فقط (إجباري)</small>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block btn-lg" data-i18n="send"><i class="fas fa-check-circle"></i> تسجيل</button>
+        <div class="register-note-card">
+          <div class="register-note-icon"><i class="fas fa-hourglass-half"></i></div>
+          <div class="register-note-text">
+            <strong data-i18n="importantNote">ملاحظة هامة:</strong> <span data-i18n="pendingNote">بعد التسجيل، سيكون حسابك بحالة "قيد المراجعة" ولا يمكنك تسجيل الدخول حتى تقوم الإدارة بالموافقة على طلبك. سيتم إشعارك عبر البريد الإلكتروني عند الموافقة.</span>
+          </div>
+        </div>
+      </form>
+      <div class="auth-links">
+        <a href="#" onclick="showLoginForm(); return false;" class="auth-link"><span data-i18n="haveAccountLogin">لديك حساب؟ تسجيل الدخول</span></a>
+      </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ============ CLINIC REGISTER ============ -->
+<div class="dashboard" id="clinic-register-page">
+  <div class="auth-page">
+    <main class="auth-main auth-main-scroll">
+      <header class="auth-brand">
+        <div class="auth-logo"><i class="fas fa-hospital"></i></div>
+        <p class="auth-welcome" data-i18n="createClinicAccount">إنشاء حساب عيادة جديد</p>
+      </header>
+      <div class="auth-card">
+      <form id="clinic-register-form">
+        <div class="form-group">
+          <label><i class="fas fa-hospital"></i> <span data-i18n="clinicName">اسم العيادة</span></label>
+          <input type="text" id="creg-name" required placeholder="عيادة الشفاء" data-i18n-placeholder="clinicName">
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-map-marker-alt"></i> <span data-i18n="clinicLocation">الموقع</span></label>
+          <input type="text" id="creg-location" placeholder="المدينة، العنوان..." data-i18n-placeholder="clinicLocation">
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-phone"></i> <span data-i18n="phone">رقم الهاتف</span></label>
+          <input type="tel" id="creg-phone" data-i18n-placeholder="phone">
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-envelope"></i> <span data-i18n="email">البريد الإلكتروني</span></label>
+          <input type="email" id="creg-email" required data-i18n-placeholder="placeholderEmail">
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-lock"></i> <span data-i18n="password">كلمة المرور</span></label>
+          <input type="password" id="creg-password" required data-i18n-placeholder="placeholderPassword">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block btn-lg" data-i18n="register"><i class="fas fa-check-circle"></i> تسجيل</button>
+      </form>
+      <div class="auth-links">
+        <a href="#" onclick="showLoginForm(); return false;" class="auth-link"><span data-i18n="haveAccountLogin">لديك حساب؟ تسجيل الدخول</span></a>
+      </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ============ DOCTOR REGISTRATION SUCCESS (unused) ============ -->
+
+<!-- ============ LOGIN PENDING INFO ============ -->
+<div class="dashboard" id="login-pending-page">
+  <div class="auth-page" style="padding:20px;">
+    <div class="review-card">
+      <div class="review-card-glow"></div>
+      <div class="review-card-inner">
+        <div class="review-icon-wrap">
+          <div class="review-icon-circle">
+            <i class="fas fa-check-circle"></i>
+          </div>
+        </div>
+        <div class="review-check-label" data-i18n="accountCreated">تم إنشاء حسابك بنجاح</div>
+        <h2 class="review-heading" id="login-pending-name"></h2>
+        <div class="review-divider"><span></span></div>
+        <div class="review-badge" id="login-pending-badge" data-i18n="statusPending">قيد المراجعة</div>
+        <p class="review-text" id="login-pending-text" data-i18n="accountUnderReviewMsg">
+          حسابك قيد المراجعة من قبل الإدارة للتأكد من صحة المعلومات والوثائق المقدمة.
+        </p>
+        <div class="review-progress">
+          <div class="review-step completed">
+            <div class="step-dot"><i class="fas fa-check"></i></div>
+            <span class="step-label" data-i18n="accountCreated">إنشاء الحساب</span>
+          </div>
+          <div class="review-step active">
+            <div class="step-dot"><i class="fas fa-sync-alt fa-spin"></i></div>
+            <span class="step-label" data-i18n="underReview">قيد المراجعة</span>
+          </div>
+          <div class="review-step">
+            <div class="step-dot"><i class="fas fa-check"></i></div>
+            <span class="step-label" data-i18n="approved">تم الموافقة</span>
+          </div>
+        </div>
+        <div class="review-info">
+          <div class="review-info-item">
+            <div class="review-info-icon"><i class="fas fa-bell"></i></div>
+            <span data-i18n="notifyOnApproval">سيتم إشعارك فور الموافقة على الحساب</span>
+          </div>
+          <div class="review-info-item">
+            <div class="review-info-icon"><i class="fas fa-hourglass-half"></i></div>
+            <span data-i18n="reviewDuration">مدة المراجعة عادة لا تستغرق وقتاً طويلاً</span>
+          </div>
+        </div>
+        <p class="review-thanks" data-i18n="thanksForPatience">شكراً لصبرك وتفهمك</p>
+        <button class="review-back-btn" onclick="showLoginForm()">
+          <i class="fas fa-arrow-right"></i> <span data-i18n="backToLogin">العودة لتسجيل الدخول</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PATIENT DASHBOARD ============ -->
+<div class="dashboard" id="patient-dashboard">
+  <div class="patient-shell">
+  <!-- Tabs -->
+  <div class="tabs patient-nav">
+    <button class="tab active" data-tab="doctors" onclick="switchPatientTab('doctors')">
+      <i class="fas fa-user-md"></i><span data-i18n="navDoctors">الأطباء</span>
+    </button>
+    <button class="tab" data-tab="appointments" onclick="switchPatientTab('appointments')">
+      <i class="fas fa-calendar-check"></i><span data-i18n="navAppointments">مواعيدي</span>
+    </button>
+    <button class="tab" data-tab="messages" onclick="switchPatientTab('messages')">
+      <i class="fas fa-comment-dots"></i><span data-i18n="navMessages">الرسائل</span>
+    </button>
+    <button class="tab" data-tab="notifications" onclick="switchPatientTab('notifications')" style="position:relative;">
+      <i class="fas fa-bell"></i><span data-i18n="navNotifs">الإشعارات</span>
+      <span id="patient-notif-badge" style="display:none;position:absolute;top:-4px;right:-4px;background:var(--danger);color:#fff;font-size:10px;min-width:18px;height:18px;border-radius:9px;align-items:center;justify-content:center;font-weight:700;padding:0 4px;border:2px solid var(--card-bg);">0</span>
+    </button>
+  </div>
+
+  <!-- Attendance Bar - visible on all screens -->
+  <div id="attendance-bar" class="attendance-bar" style="display:none;">
+    <div class="attendance-card">
+      <div class="attendance-left">
+        <div class="attendance-icon">
+          <i class="fas fa-shield-alt"></i>
+        </div>
+        <div>
+          <div class="attendance-label" data-i18n="commitmentBalance">رصيد الالتزام</div>
+          <div class="attendance-row">
+            <div class="attendance-dots" id="attendance-dots">
+              <span class="attendance-dot filled"></span>
+              <span class="attendance-dot filled"></span>
+              <span class="attendance-dot filled"></span>
+            </div>
+            <span class="attendance-score"><span id="attendance-points">3</span>/3</span>
+          </div>
+          <div class="attendance-desc">نقاط الالتزام تحسب بناءً على حضورك للمواعيد. كل نقطة تُخصم عند الغياب.</div>
+        </div>
+      </div>
+      <div class="attendance-badge" id="blocked-badge">
+        <i class="fas fa-ban"></i> <span data-i18n="blocked">محظور</span>
+      </div>
+      <div class="attendance-status" id="attendance-status-text" data-i18n="statusActive">نشط</div>
+    </div>
+    <div class="attendance-blocked-msg" id="blocked-msg">
+      <i class="fas fa-exclamation-triangle"></i> <span data-i18n="blockedMessage">تم حظر الحجز بسبب عدم الالتزام حتى </span><span id="blocked-until-date"></span>
+    </div>
+  </div>
+
+  <!-- DOCTORS TAB -->
+  <div class="tab-content active" id="tab-doctors">
+    <div class="patient-hero">
+      <h2 data-i18n="searchDoctors">ابحث عن طبيبك المناسب</h2>
+      <div class="search-bar">
+        <i class="fas fa-search search-icon"></i>
+        <input type="text" id="doctor-search" placeholder="ابحث عن أطباء، عيادات..." data-i18n-placeholder="placeholderSearch">
+      </div>
+    </div>
+    <div id="doctors-list" class="doctors-grid"></div>
+  </div>
+
+  <!-- APPOINTMENTS TAB -->
+  <div class="tab-content" id="tab-appointments">
+    <div class="dashboard-header">
+      <h2><i class="fas fa-calendar-alt"></i> <span data-i18n="navAppointments">مواعيدي</span></h2>
+    </div>
+    <div id="patient-appointments" class="appointments-list"></div>
+  </div>
+
+  <!-- MESSAGES TAB -->
+  <div class="tab-content" id="tab-messages">
+    <div class="dashboard-header">
+      <h2><i class="fas fa-comment-dots"></i> <span data-i18n="navMessages">الرسائل</span></h2>
+    </div>
+    <div class="patient-chat-layout">
+      <div class="patient-chat-doctors" id="patient-chat-doctors" style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;max-height:200px;overflow-y:auto;">
+        <div style="text-align:center;padding:20px;color:var(--text-secondary);font-size:13px;" data-i18n="loadingDoctors">جاري تحميل الأطباء...</div>
+      </div>
+      <div class="messages-container" id="patient-chat-box" style="display:none;">
+        <div class="messages-header" id="patient-chat-header">
+          <div class="chat-hd-peer">
+            <div class="chat-hd-avatar">
+              <img id="patient-chat-doctor-avatar" src="" alt="" style="display:none;">
+              <i class="fas fa-user-md"></i>
+            </div>
+            <div class="chat-hd-info">
+              <h3 id="patient-chat-doctor-name">د.</h3>
+              <span class="chat-hd-status"><span class="chat-status-dot"></span> <span id="patient-chat-doctor-status">متصل الآن</span></span>
+              <span id="patient-chat-doctor-spec" style="display:none;"></span>
+            </div>
+          </div>
+          <button type="button" class="chat-back-btn" onclick="closePatientChat()" title="رجوع"><i class="fas fa-arrow-right"></i></button>
+        </div>
+        <div class="messages-list" id="patient-chat-messages-list"></div>
+        <div id="patient-chat-reply-note" class="chat-lock-note" style="display:none;">
+          <span class="chat-lock-icon"><i class="fas fa-lock"></i></span>
+          <div class="chat-lock-text">
+            <span class="chat-lock-title" data-i18n="patientChatNoteTitle">الرد غير مُتاح حالياً</span>
+            <span class="chat-lock-desc" data-i18n="patientChatNote">التواصل يبدأ من الطبيب فقط. يمكنك قراءة الرسائل حتى يسمح لك الطبيب بالرد.</span>
+          </div>
+        </div>
+        <div class="messages-input-area" id="patient-chat-input-area">
+          <button type="button" class="chat-send-btn" onclick="sendPatientChatMsg()" title="إرسال"><i class="fas fa-paper-plane"></i></button>
+          <div class="chat-input-pill">
+            <input type="text" id="patient-chat-input" placeholder="اكتب رسالتك هنا..." data-i18n-placeholder="placeholderMsg" onkeypress="if(event.key==='Enter'){sendPatientChatMsg()}">
+            <button type="button" class="chat-attach-btn" onclick="document.getElementById('patient-chat-file-input').click()" title="إرفاق ملف"><i class="fas fa-paperclip"></i></button>
+          </div>
+          <input type="file" id="patient-chat-file-input" hidden accept="image/*,.pdf,.doc,.docx,.ppt,.pptx,.txt,.xls,.xlsx" onchange="sendPatientChatFile(this)">
+        </div>
+      </div>
+      <div id="patient-chat-placeholder" style="text-align:center;padding:40px;color:var(--text-secondary);">
+        <i class="fas fa-comment-dots" style="font-size:48px;opacity:0.3;display:block;margin-bottom:12px;"></i>
+        <p data-i18n="selectDoctorChat">اختر طبيباً لبدء المحادثة</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFICATIONS TAB -->
+  <div class="tab-content" id="tab-notifications">
+    <div class="dashboard-header">
+      <h2><i class="fas fa-bell"></i> <span data-i18n="navNotifs">الإشعارات</span></h2>
+      <button class="btn btn-sm btn-outline" onclick="markAllPatientNotifsRead()" style="font-size:12px;" data-i18n="markAllRead">تحديد الكل كمقروء</button>
+    </div>
+  <div id="patient-notif-list" class="notif-list">
+    <div class="empty-state"><div class="empty-icon"><i class="fas fa-bell"></i></div><p data-i18n="noNotifs">لا توجد إشعارات</p></div>
+  </div>
+  </div>
+  </div>
+
+</div>
+
+<!-- ============ DOCTOR DASHBOARD ============ -->
+<div class="dashboard" id="doctor-dashboard">
+  <div class="doc-layout">
+    <!-- Sidebar -->
+    <nav class="doc-sidebar" id="doc-sidebar">
+      <div class="doc-sidebar-nav">
+        <button class="doc-nav-item active" data-doc-section="home" onclick="switchDoctorSection('home')" title="الرئيسية" data-i18n-title="docHome">
+          <div class="doc-nav-icon"><i class="fas fa-house"></i></div>
+          <span class="doc-nav-label" data-i18n="docHome">الرئيسية</span>
+        </button>
+        <button class="doc-nav-item" data-doc-section="appointments" onclick="switchDoctorSection('appointments')" title="المواعيد" data-i18n-title="docAppointments">
+          <div class="doc-nav-icon"><i class="fas fa-calendar-days"></i></div>
+          <span class="doc-nav-label" data-i18n="docAppointments">المواعيد</span>
+          <span class="doc-nav-badge" id="doc-appt-badge">0</span>
+        </button>
+        <button class="doc-nav-item" data-doc-section="bookings" onclick="switchDoctorSection('bookings')" title="الحجوزات" data-i18n-title="docBookings">
+          <div class="doc-nav-icon"><i class="fas fa-clipboard-list"></i></div>
+          <span class="doc-nav-label" data-i18n="docBookings">الحجوزات</span>
+        </button>
+        <button class="doc-nav-item" data-doc-section="availability" onclick="switchDoctorSection('availability')" title="الأوقات المتاحة" data-i18n-title="docAvailability">
+          <div class="doc-nav-icon"><i class="fas fa-clock"></i></div>
+          <span class="doc-nav-label" data-i18n="docAvailability">الأوقات المتاحة</span>
+        </button>
+        <button class="doc-nav-item" data-doc-section="profile" onclick="switchDoctorSection('profile')" title="الملف الشخصي" data-i18n-title="docProfile">
+          <div class="doc-nav-icon"><i class="fas fa-user-circle"></i></div>
+          <span class="doc-nav-label" data-i18n="docProfile">الملف الشخصي</span>
+        </button>
+        <button class="doc-nav-item" data-doc-section="notifications" onclick="switchDoctorSection('notifications')" title="الإشعارات" data-i18n-title="docNotifs">
+          <div class="doc-nav-icon"><i class="fas fa-bell"></i></div>
+          <span class="doc-nav-label" data-i18n="docNotifs">الإشعارات</span>
+          <span class="doc-nav-badge" id="doc-notif-badge">0</span>
+        </button>
+        <button class="doc-nav-item" data-doc-section="messages" onclick="switchDoctorSection('messages')" title="رسائل المرضى" data-i18n-title="docMessages">
+          <div class="doc-nav-icon"><i class="fas fa-comment-dots"></i></div>
+          <span class="doc-nav-label" data-i18n="docMessages">الرسائل</span>
+        </button>
+        <button class="doc-nav-item" data-doc-section="admin-mail" onclick="switchDoctorSection('admin-mail')" title="رسائل الإدارة" data-i18n-title="docAdminMail">
+          <div class="doc-nav-icon"><i class="fas fa-envelope"></i></div>
+          <span class="doc-nav-label" data-i18n="docAdminMail">الإدارة</span>
+        </button>
+        <button class="doc-nav-item" data-doc-section="stats" onclick="switchDoctorSection('stats')" title="الإحصائيات" data-i18n-title="docStats">
+          <div class="doc-nav-icon"><i class="fas fa-chart-simple"></i></div>
+          <span class="doc-nav-label" data-i18n="docStats">الإحصائيات</span>
+        </button>
+        <button class="doc-nav-item" data-doc-section="settings" onclick="switchDoctorSection('settings')" title="الإعدادات" data-i18n-title="docSettings">
+          <div class="doc-nav-icon"><i class="fas fa-gear"></i></div>
+          <span class="doc-nav-label" data-i18n="docSettings">الإعدادات</span>
+        </button>
+        <button class="doc-nav-item" data-doc-section="support" onclick="switchDoctorSection('support')" title="الدعم" data-i18n-title="docSupport">
+          <div class="doc-nav-icon"><i class="fas fa-headset"></i></div>
+          <span class="doc-nav-label" data-i18n="docSupport">الدعم</span>
+        </button>
+        <button class="doc-nav-item" data-doc-section="language" onclick="switchDoctorSection('language')" title="اللغة" data-i18n-title="docLang">
+          <div class="doc-nav-icon"><i class="fas fa-language"></i></div>
+          <span class="doc-nav-label" data-i18n="docLang">اللغة</span>
+        </button>
+      </div>
+      <div class="doc-sidebar-footer">
+        <button class="doc-nav-item" onclick="logout()" title="تسجيل الخروج" data-i18n-title="navLogout">
+          <div class="doc-nav-icon doc-icon-danger"><i class="fas fa-right-from-bracket"></i></div>
+          <span class="doc-nav-label" data-i18n="navLogout">خروج</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="doc-main">
+      <!-- Header -->
+      <div class="doc-topbar">
+        <div class="doc-hd-side">
+          <button class="doc-sidebar-toggle" onclick="toggleDocSidebar()" title="القائمة"><i class="fas fa-bars"></i></button>
+          <button class="doc-hd-avatar" onclick="switchDoctorSection('profile')" title="حسابي">
+            <img id="doc-hd-avatar-img" src="" alt="" style="display:none;">
+            <i class="fas fa-user-md"></i>
+          </button>
+          <button class="doc-hd-bell" onclick="switchDoctorSection('notifications')" title="الإشعارات">
+            <i class="fas fa-bell"></i>
+            <span class="doc-hd-bell-badge" id="doc-hd-notif-badge" style="display:none;">0</span>
+          </button>
+        </div>
+        <div class="doc-hd-title" data-i18n="doctorDashboardTitle">لوحة الطبيب</div>
+      </div>
+
+      <!-- HOME SECTION -->
+      <div class="doc-section active" id="doc-section-home">
+        <!-- Current status -->
+        <div class="doc-status-card">
+          <div class="doc-status-info">
+            <h3 class="doc-status-title" data-i18n="currentStatus">الحالة الحالية</h3>
+            <p class="doc-status-desc" data-i18n="currentStatusDesc">حدد ما إذا كنت متاحاً لاستقبال المرضى الآن</p>
+          </div>
+          <button id="doc-online-toggle" class="doc-online-btn" onclick="toggleDoctorOnline()">
+            <span class="doc-online-indicator" id="doc-online-indicator"></span>
+            <span class="doc-online-text" id="doc-online-text" data-i18n="offline">غير متصل</span>
+          </button>
+          <span id="doc-online-status-text" class="doc-online-status-label" style="display:none;"></span>
+          <span id="doctor-name-header" style="display:none;"></span>
+        </div>
+
+        <!-- Action cards -->
+        <button class="doc-action-card doc-action-electronic" onclick="switchDoctorSection('availability')">
+          <span class="doc-action-icon"><i class="fas fa-plus"></i></span>
+          <span class="doc-action-title" data-i18n="addOnlineSlots">إضافة موعد إلكتروني</span>
+          <span class="doc-action-sub" data-i18n="addOnlineSlotsSub">جدولة استشارة جديدة عبر التطبيق</span>
+        </button>
+        <button class="doc-action-card doc-action-manual" onclick="openManualApptModal()">
+          <span class="doc-action-icon"><i class="fas fa-calendar-plus"></i></span>
+          <span class="doc-action-title" data-i18n="addManualAppt">إضافة موعد يدوي</span>
+          <span class="doc-action-sub" data-i18n="addManualApptSub">تسجيل موعد لزيارة مباشرة للعيادة</span>
+        </button>
+
+        <div class="today-stats">
+          <div class="today-stat-item">
+            <div class="today-stat-icon"><i class="fas fa-users"></i></div>
+            <div><span class="today-stat-value" id="today-remaining">0</span><span class="today-stat-label" data-i18n="remainingToday">متبقي اليوم</span></div>
+          </div>
+          <div class="today-stat-item">
+            <div class="today-stat-icon completed"><i class="fas fa-check-double"></i></div>
+            <div><span class="today-stat-value" id="today-completed">0</span><span class="today-stat-label" data-i18n="completedToday">مكتمل اليوم</span></div>
+          </div>
+          <div class="today-stat-item">
+            <div class="today-stat-icon waiting"><i class="fas fa-clock"></i></div>
+            <div><span class="today-stat-value" id="today-pending-count">0</span><span class="today-stat-label" data-i18n="pendingConfirm">بانتظار التأكيد</span></div>
+          </div>
+          <div class="today-stat-item">
+            <div class="today-stat-icon total"><i class="fas fa-calendar-day"></i></div>
+            <div><span class="today-stat-value" id="today-total">0</span><span class="today-stat-label" data-i18n="totalToday">إجمالي اليوم</span></div>
+          </div>
+          <div class="today-stat-item">
+            <div class="today-stat-icon" style="background:#fce4ec;color:#c62828;"><i class="fas fa-times-circle"></i></div>
+            <div><span class="today-stat-value" id="today-cancelled">0</span><span class="today-stat-label" data-i18n="cancelledToday">ملغاة اليوم</span></div>
+          </div>
+        </div>
+
+        <div class="doc-card">
+          <div class="doc-card-header">
+            <h3><i class="fas fa-calendar-alt"></i> <span data-i18n="todayAppointmentsTitle">مواعيد اليوم</span></h3>
+            <span id="today-date-label" style="font-size:13px;color:var(--text-secondary);font-weight:600;"></span>
+          </div>
+          <div class="today-filter-bar" id="today-filter-bar">
+            <button class="today-filter-btn active" data-filter="all" onclick="filterTodayAppointments('all')" data-i18n="all">الكل</button>
+            <button class="today-filter-btn" data-filter="pending" onclick="filterTodayAppointments('pending')" data-i18n="pending">قيد الانتظار</button>
+            <button class="today-filter-btn" data-filter="confirmed" onclick="filterTodayAppointments('confirmed')" data-i18n="confirmed">مؤكدة</button>
+            <button class="today-filter-btn" data-filter="completed" onclick="filterTodayAppointments('completed')" data-i18n="completed">مكتملة</button>
+            <button class="today-filter-btn" data-filter="cancelled" onclick="filterTodayAppointments('cancelled')" data-i18n="cancelled">ملغاة</button>
+          </div>
+          <div id="doctor-today-appointments" class="today-appointments-list"></div>
+        </div>
+
+        <div class="doc-card">
+          <div class="doc-card-header">
+            <h3><i class="fas fa-calendar-week"></i> <span data-i18n="upcomingAppointments">الحجوزات القادمة</span></h3>
+            <span id="upcoming-count-label" style="font-size:13px;color:var(--text-secondary);font-weight:600;"></span>
+          </div>
+          <div id="doctor-upcoming-appointments" class="today-appointments-list"></div>
+        </div>
+
+        <div class="doc-card">
+          <div class="doc-card-header">
+            <h3><i class="fas fa-history"></i> <span data-i18n="pastAppointments">المواعيد السابقة</span></h3>
+            <span style="font-size:13px;color:var(--text-secondary);font-weight:600;" data-i18n="pastDays">الأيام السابقة</span>
+          </div>
+          <div id="doctor-past-appointments" class="today-appointments-list"></div>
+        </div>
+      </div>
+
+      <!-- APPOINTMENTS SECTION (all) -->
+      <div class="doc-section" id="doc-section-appointments">
+        <div class="doc-card">
+          <div class="doc-card-header">
+            <h3 data-i18n="docAppointments"><i class="fas fa-calendar-days"></i> جميع المواعيد</h3>
+          </div>
+          <div id="doctor-all-appointments" class="today-appointments-list"></div>
+        </div>
+      </div>
+
+      <!-- BOOKINGS SECTION -->
+      <div class="doc-section" id="doc-section-bookings">
+        <div class="doc-card">
+          <div class="doc-card-header">
+            <h3 data-i18n="bookings"><i class="fas fa-clipboard-list"></i> <span data-i18n="bookings">سجل الحجوزات</span></h3>
+          </div>
+          <div id="doctor-bookings" class="today-appointments-list"></div>
+        </div>
+      </div>
+
+      <!-- AVAILABILITY SECTION -->
+      <div class="doc-section" id="doc-section-availability">
+        <div class="doc-card">
+          <div class="doc-card-header">
+            <h3><i class="fas fa-clock"></i> <span data-i18n="manageAvailability">إدارة المواعيد المتاحة</span></h3>
+          </div>
+          <div class="schedule-form">
+            <div class="schedule-row">
+              <div class="schedule-field">
+                <label><i class="fas fa-sun" style="color:#f59e0b;filter:drop-shadow(0 0 3px rgba(245,158,11,0.4));"></i> <span data-i18n="workStartTime">وقت بداية العمل</span></label>
+                <input type="time" id="sched-start" class="doc-edit-input" value="08:00">
+              </div>
+              <div class="schedule-field">
+                <label><i class="fas fa-moon" style="color:#6366f1;filter:drop-shadow(0 0 3px rgba(99,102,241,0.4));"></i> <span data-i18n="workEndTime">وقت نهاية العمل</span></label>
+                <input type="time" id="sched-end" class="doc-edit-input" value="17:00">
+              </div>
+              <div class="schedule-field">
+                <label><i class="fas fa-hourglass-half"></i> <span data-i18n="apptDuration">مدة الموعد (بالدقائق)</span></label>
+                <input type="number" id="sched-duration" class="doc-edit-input" value="30" min="1" placeholder="مثال: 30" data-i18n-placeholder="placeholderDuration" style="max-width:150px;">
+              </div>
+              <div class="schedule-field">
+                <label><i class="fas fa-hourglass-start"></i> <span data-i18n="apptGap">فاصل بين المواعيد</span></label>
+                <input type="number" id="sched-gap" class="doc-edit-input" value="0" min="0" placeholder="مثال: 10" data-i18n-placeholder="placeholderGap" style="max-width:150px;">
+              </div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-field">
+                <label><i class="fas fa-calendar-day"></i> <span data-i18n="workDate">تاريخ العمل</span></label>
+                <input type="date" id="sched-date" class="doc-edit-input">
+              </div>
+              <div class="schedule-field">
+                <label><i class="fas fa-coffee"></i> <span data-i18n="breakTime">فترة استراحة (اختياري)</span></label>
+                <div class="break-inputs">
+                  <input type="time" id="sched-break-start" class="doc-edit-input" placeholder="بداية" value="">
+                  <span style="color:var(--text-secondary);font-size:13px;" data-i18n="to">إلى</span>
+                  <input type="time" id="sched-break-end" class="doc-edit-input" placeholder="نهاية" value="">
+                </div>
+              </div>
+            </div>
+            <div class="schedule-actions">
+              <button class="btn btn-primary btn-lg" onclick="saveSchedule()">
+                <i class="fas fa-save"></i> <span data-i18n="saveSchedule">حفظ جدول العمل وتوليد المواعيد</span>
+              </button>
+              <span id="schedule-summary" style="font-size:13px;color:var(--text-secondary);"></span>
+            </div>
+          </div>
+        </div>
+        <div class="doc-card">
+          <div class="doc-card-header">
+            <h3><i class="fas fa-list"></i> <span data-i18n="availableSlots">المواعيد المتاحة حالياً</span></h3>
+            <span id="avail-total-count" style="font-size:13px;color:var(--text-secondary);font-weight:600;"></span>
+          </div>
+          <div id="doc-availability-list"></div>
+        </div>
+      </div>
+
+      <!-- PROFILE SECTION -->
+      <div class="doc-section" id="doc-section-profile">
+        <!-- View Mode -->
+        <div id="doc-profile-view">
+          <div class="doc-card">
+            <div class="doc-card-header">
+              <h3 data-i18n="navProfile"><i class="fas fa-user-circle"></i> الملف الشخصي</h3>
+              <button class="btn btn-sm btn-primary" onclick="openDocProfileEdit()" style="margin-right:auto;" data-i18n="edit"><i class="fas fa-pen"></i> تعديل</button>
+            </div>
+            <div class="doc-profile">
+              <div class="doc-profile-avatar" id="doc-profile-avatar-container">
+                <img id="doc-profile-avatar-img" src="" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover;display:none;">
+                <i class="fas fa-user-md" id="doc-profile-avatar-icon"></i>
+              </div>
+              <div class="doc-profile-info">
+                <h2 id="doc-profile-name">د. </h2>
+                <p id="doc-profile-serial" style="font-size:12px;color:var(--text-secondary);margin-bottom:6px;"></p>
+                <p id="doc-profile-email"></p>
+                <p id="doc-profile-specialty"></p>
+                <p id="doc-profile-phone"></p>
+                <p id="doc-profile-city"></p>
+                <p id="doc-profile-clinic" style="display:none;"></p>
+                <p id="doc-profile-hours" style="display:none;"></p>
+                <p id="doc-profile-desc" style="display:none;"></p>
+                <p id="doc-profile-fee" style="display:none;"></p>
+              </div>
+            </div>
+            <div id="doc-profile-map" style="height:280px;border-radius:var(--radius-sm);margin-top:8px;display:none;"></div>
+          </div>
+        </div>
+        <!-- Edit Mode -->
+        <div id="doc-profile-edit" style="display:none;">
+          <div class="doc-card">
+            <div class="doc-card-header">
+              <h3 data-i18n="editProfile"><i class="fas fa-pen"></i> تعديل الملف الشخصي</h3>
+              <button class="btn btn-sm btn-outline" onclick="closeDocProfileEdit()" style="margin-right:auto;" data-i18n="cancel"><i class="fas fa-times"></i> إلغاء</button>
+            </div>
+            <form id="doc-profile-form" style="display:flex;flex-direction:column;gap:16px;">
+              <!-- Photo -->
+              <div style="display:flex;align-items:center;gap:16px;">
+                <div style="width:80px;height:80px;border-radius:50%;overflow:hidden;border:3px solid var(--gray-200);background:var(--gray-100);display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;">
+                  <img id="doc-edit-photo-preview" src="" alt="" style="width:100%;height:100%;object-fit:cover;display:none;">
+                  <i class="fas fa-user-md" id="doc-edit-photo-icon" style="font-size:30px;color:var(--gray-400);"></i>
+                </div>
+                <div>
+                  <label class="btn btn-sm btn-outline" for="doc-edit-photo" style="cursor:pointer;" data-i18n="changePhoto"><i class="fas fa-camera"></i> تغيير الصورة</label>
+                  <input type="file" id="doc-edit-photo" accept="image/*" style="display:none;" onchange="previewDocPhoto(this)">
+                  <p style="font-size:11px;color:var(--text-secondary);margin-top:4px;" data-i18n="uploadPhoto">JPG, PNG. أقصى حجم 2MB</p>
+                </div>
+              </div>
+              <!-- Fields grid -->
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div>
+                  <label style="font-size:13px;font-weight:600;display:block;margin-bottom:4px;" data-i18n="fullName">الاسم الكامل</label>
+                  <input type="text" id="doc-edit-name" class="doc-edit-input">
+                </div>
+                <div>
+                  <label style="font-size:13px;font-weight:600;display:block;margin-bottom:4px;" data-i18n="specialization">التخصص</label>
+                  <input type="text" id="doc-edit-specialization" class="doc-edit-input">
+                </div>
+                <div>
+                  <label style="font-size:13px;font-weight:600;display:block;margin-bottom:4px;" data-i18n="phone">الهاتف</label>
+                  <input type="tel" id="doc-edit-phone" class="doc-edit-input">
+                </div>
+                <div>
+                  <label style="font-size:13px;font-weight:600;display:block;margin-bottom:4px;" data-i18n="email">البريد الإلكتروني</label>
+                  <input type="email" id="doc-edit-email" class="doc-edit-input">
+                </div>
+                <div>
+                  <label style="font-size:13px;font-weight:600;display:block;margin-bottom:4px;" data-i18n="city">المدينة</label>
+                  <input type="text" id="doc-edit-city" class="doc-edit-input">
+                </div>
+                <div>
+                  <label style="font-size:13px;font-weight:600;display:block;margin-bottom:4px;" data-i18n="consultationFee">سعر الاستشارة</label>
+                  <input type="text" id="doc-edit-fee" class="doc-edit-input" placeholder="مثلاً 2000 دج" data-i18n-placeholder="placeholderFee">
+                </div>
+              </div>
+              <div>
+                <label style="font-size:13px;font-weight:600;display:block;margin-bottom:4px;" data-i18n="clinicAddress">عنوان العيادة</label>
+                <input type="text" id="doc-edit-clinic" class="doc-edit-input">
+              </div>
+              <div>
+                <label style="font-size:13px;font-weight:600;display:block;margin-bottom:4px;" data-i18n="workHours">ساعات العمل</label>
+                <input type="text" id="doc-edit-hours" class="doc-edit-input" placeholder="السبت - الخميس 9ص - 5م" data-i18n-placeholder="placeholderHours">
+              </div>
+              <div>
+                <label style="font-size:13px;font-weight:600;display:block;margin-bottom:4px;" data-i18n="bio">نبذة تعريفية</label>
+                <textarea id="doc-edit-desc" class="doc-edit-input" rows="3" placeholder="خبراتك، مؤهلاتك..." data-i18n-placeholder="placeholderBio"></textarea>
+              </div>
+              <div>
+                <label style="font-size:13px;font-weight:600;display:block;margin-bottom:4px;"><span data-i18n="mapLocation">الموقع على الخريطة</span> <span style="font-weight:400;color:var(--text-secondary);font-size:12px;">(انقر على الخريطة أو اسحب العلامة)</span></label>
+                <div id="doc-edit-map" style="height:300px;border-radius:var(--radius-sm);border:2px solid var(--gray-200);"></div>
+                <div style="display:flex;gap:8px;margin-top:6px;">
+                  <input type="text" id="doc-edit-lat" class="doc-edit-input" placeholder="خط العرض" data-i18n-placeholder="latitude" style="flex:1;direction:ltr;text-align:left;" oninput="updateDocEditMarkerFromInputs()">
+                  <input type="text" id="doc-edit-lng" class="doc-edit-input" placeholder="خط الطول" data-i18n-placeholder="longitude" style="flex:1;direction:ltr;text-align:left;" oninput="updateDocEditMarkerFromInputs()">
+                  <button type="button" class="btn btn-sm btn-outline" onclick="searchDocMapLocation()" title="ابحث" data-i18n-title="search"><i class="fas fa-search"></i></button>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary" data-i18n="saveProfile"><i class="fas fa-save"></i> حفظ الملف الشخصي</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- NOTIFICATIONS SECTION -->
+      <div class="doc-section" id="doc-section-notifications">
+        <div class="doc-card">
+          <div class="doc-card-header">
+            <h3><i class="fas fa-bell"></i> <span data-i18n="docNotifs">الإشعارات</span></h3>
+            <button class="btn btn-sm btn-outline" onclick="notifiedAppointments.clear(); renderDoctorNotifications();" style="font-size:12px;" data-i18n="clearAll">مسح الكل</button>
+          </div>
+          <div id="doc-notif-list" class="notif-list"></div>
+        </div>
+      </div>
+
+      <!-- MESSAGES SECTION -->
+      <div class="doc-section" id="doc-section-messages">
+        <div class="doc-chat-layout">
+          <div class="doc-chat-sidebar">
+            <div class="doc-chat-sidebar-header">
+              <i class="fas fa-comment-dots"></i>
+              <span data-i18n="patients">المرضى</span>
+            </div>
+            <div class="doc-chat-patients" id="doc-chat-patients">
+              <div class="doc-chat-loading" data-i18n="loading">جاري التحميل...</div>
+            </div>
+          </div>
+          <div class="doc-chat-main">
+            <div class="doc-chat-main-header" id="doc-chat-main-header">
+              <div class="doc-chat-main-placeholder">
+                <i class="fas fa-comment-dots"></i>
+                <p data-i18n="selectPatientChat">اختر مريضاً لبدء المحادثة</p>
+              </div>
+            </div>
+            <div class="doc-chat-messages" id="doc-chat-messages" style="display:none;">
+              <div class="doc-reply-bar">
+                <span class="doc-reply-icon"><i class="fas fa-comments"></i></span>
+                <div class="doc-reply-text">
+                  <span class="doc-reply-title" data-i18n="doctorChatInfoTitle">التحكم بردود المريض</span>
+                  <span class="doc-reply-desc" data-i18n="doctorChatInfo">التواصل يبدأ منك. المريض يقرأ فقط حتى تسمح له بالرد.</span>
+                  <span id="doc-chat-reply-status" class="doc-reply-status"></span>
+                </div>
+                <button class="doc-reply-toggle" id="doc-chat-toggle-reply" onclick="togglePatientReply()">
+                  <i class="fas fa-reply"></i> <span data-i18n="enableReply">السماح بالرد</span>
+                </button>
+              </div>
+              <div class="doc-chat-messages-list" id="doc-chat-messages-list"></div>
+              <div class="doc-chat-input-area">
+                <button type="button" class="chat-attach-btn" onclick="document.getElementById('doc-chat-file-input').click()" title="إرفاق ملف"><i class="fas fa-paperclip"></i></button>
+                <input type="file" id="doc-chat-file-input" hidden accept="image/*,.pdf,.doc,.docx,.ppt,.pptx,.txt,.xls,.xlsx" onchange="sendDocChatFile(this)">
+                <input type="text" id="doc-chat-input" placeholder="اكتب رسالتك..." data-i18n-placeholder="placeholderMsg" onkeypress="if(event.key==='Enter'){sendDocChatMsg()}">
+                <button class="btn btn-primary" onclick="sendDocChatMsg()"><i class="fas fa-paper-plane"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMIN MAIL SECTION -->
+      <div class="doc-section" id="doc-section-admin-mail">
+        <div class="doc-card">
+          <div class="doc-card-header">
+            <h3 data-i18n="docAdminMail"><i class="fas fa-envelope"></i> رسائل الإدارة</h3>
+          </div>
+          <div class="doc-inbox" id="doc-admin-mail-list">
+            <div style="padding:30px;text-align:center;color:var(--gray-400);"><i class="fas fa-inbox" style="font-size:40px;display:block;margin-bottom:10px;"></i>لا توجد رسائل من الإدارة</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STATS SECTION -->
+      <div class="doc-section" id="doc-section-stats">
+        <div class="doc-stats-grid">
+          <div class="doc-stat-card" onclick="showDocStatDetail('month')">
+            <div class="doc-stat-icon stat-blue"><i class="fas fa-calendar-check"></i></div>
+            <div class="doc-stat-info">
+              <span class="doc-stat-value" id="stat-month-appts">0</span>
+              <span class="doc-stat-label" data-i18n="thisMonth">هذا الشهر</span>
+            </div>
+          </div>
+          <div class="doc-stat-card" onclick="showDocStatDetail('completed')">
+            <div class="doc-stat-icon stat-green"><i class="fas fa-check-double"></i></div>
+            <div class="doc-stat-info">
+              <span class="doc-stat-value" id="stat-completed">0</span>
+              <span class="doc-stat-label" data-i18n="completed">مكتملة</span>
+            </div>
+          </div>
+          <div class="doc-stat-card" onclick="showDocStatDetail('cancelled')">
+            <div class="doc-stat-icon stat-red"><i class="fas fa-times-circle"></i></div>
+            <div class="doc-stat-info">
+              <span class="doc-stat-value" id="stat-cancelled">0</span>
+              <span class="doc-stat-label" data-i18n="cancelled">ملغية</span>
+            </div>
+          </div>
+          <div class="doc-stat-card" onclick="showDocStatDetail('rating')">
+            <div class="doc-stat-icon stat-indigo"><i class="fas fa-ranking-star"></i></div>
+            <div class="doc-stat-info">
+              <span class="doc-stat-value" id="stat-rating">0</span>
+              <span class="doc-stat-label" data-i18n="rating">التقييم</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SETTINGS SECTION -->
+      <div class="doc-section" id="doc-section-settings">
+        <div class="doc-card">
+          <div class="doc-card-header">
+            <h3 data-i18n="docSettings"><i class="fas fa-gear"></i> الإعدادات</h3>
+          </div>
+          <div class="doc-settings">
+            <div class="doc-setting-item" onclick="showToast('قريباً', 'info')">
+              <div class="doc-setting-icon"><i class="fas fa-palette"></i></div>
+              <div class="doc-setting-info">
+                <span class="doc-setting-label" data-i18n="darkMode">الوضع الليلي</span>
+                <span class="doc-setting-desc" data-i18n="enableDarkMode">تفعيل الوضع المظلم</span>
+              </div>
+              <label class="switch"><input type="checkbox" id="doc-dark-toggle" onchange="toggleDarkMode()"><span class="slider"></span></label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LANGUAGE SECTION -->
+      <div class="doc-section" id="doc-section-language">
+        <div class="doc-card">
+          <div class="doc-card-header">
+            <h3 data-i18n="docLang"><i class="fas fa-language"></i> اللغة</h3>
+          </div>
+          <div class="doc-lang-options">
+            <button class="doc-lang-btn active" onclick="changeLanguage('ar')">
+              <span class="doc-lang-flag">🇸🇦</span>
+              <span class="doc-lang-name" data-i18n="arabic">العربية</span>
+            </button>
+            <button class="doc-lang-btn" onclick="changeLanguage('fr')">
+              <span class="doc-lang-flag">🇫🇷</span>
+              <span class="doc-lang-name">Français</span>
+            </button>
+            <button class="doc-lang-btn" onclick="changeLanguage('en')">
+              <span class="doc-lang-flag">🇬🇧</span>
+              <span class="doc-lang-name">English</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUPPORT SECTION -->
+      <div class="doc-section" id="doc-section-support">
+        <div class="doc-card">
+          <div class="doc-card-header">
+            <h3><i class="fas fa-headset"></i> <span data-i18n="supportHelp">الدعم والمساعدة</span></h3>
+          </div>
+          <div class="support-grid">
+            <!-- Contact Card -->
+            <div class="support-card">
+              <div class="support-card-header">
+                <div class="support-card-icon" style="background:rgba(21,101,192,0.12);color:var(--primary);"><i class="fas fa-envelope"></i></div>
+                <h4 data-i18n="contactTitle">تواصل معنا</h4>
+              </div>
+              <div class="support-card-body" id="support-contact-body">
+                <div class="support-contact-item" onclick="navigator.clipboard.writeText('mydoc-con@gmail.com');showToast('تم نسخ البريد الإلكتروني','success')">
+                  <div class="support-contact-icon" style="background:rgba(21,101,192,0.1);color:var(--primary);"><i class="fas fa-envelope"></i></div>
+                  <div class="support-contact-info">
+                    <span class="support-contact-label" data-i18n="contactEmailLabel">البريد الإلكتروني</span>
+                    <span class="support-contact-value" id="support-contact-email">mydoc-con@gmail.com</span>
+                  </div>
+                  <i class="fas fa-copy" style="color:var(--text-secondary);font-size:13px;"></i>
+                </div>
+                <div class="support-contact-item" onclick="window.open('tel:+213562143320')">
+                  <div class="support-contact-icon" style="background:rgba(46,125,50,0.1);color:#2E7D32;"><i class="fas fa-phone"></i></div>
+                  <div class="support-contact-info">
+                    <span class="support-contact-label" data-i18n="contactPhoneLabel">رقم الهاتف</span>
+                    <span class="support-contact-value" id="support-contact-phone">+213-5-62-14-33-20</span>
+                  </div>
+                  <i class="fas fa-external-link-alt" style="color:var(--text-secondary);font-size:13px;"></i>
+                </div>
+                <div class="support-contact-item">
+                  <div class="support-contact-icon" style="background:rgba(139,92,246,0.1);color:#8b5cf6;"><i class="fas fa-clock"></i></div>
+                  <div class="support-contact-info">
+                    <span class="support-contact-label" data-i18n="contactHoursLabel">ساعات الدعم</span>
+                    <span class="support-contact-value" id="support-contact-hours">من 08:00 إلى 18:00</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ Card -->
+            <div class="support-card">
+              <div class="support-card-header">
+                <div class="support-card-icon" style="background:rgba(139,92,246,0.12);color:#8b5cf6;"><i class="fas fa-question-circle"></i></div>
+                <h4 data-i18n="faqTitle">الأسئلة الشائعة</h4>
+              </div>
+              <div class="support-card-body" id="support-faq-body">
+                <div class="faq-inline-item">
+                  <div class="faq-inline-q"><i class="fas fa-question" style="color:var(--primary);font-size:12px;width:20px;"></i> <span data-i18n="faqBookQ">كيف أحجز موعداً؟</span></div>
+                  <div class="faq-inline-a" data-i18n="faqBookA">يمكنك حجز موعد من خلال اختيار الطبيب المتاح وتحديد الوقت المناسب لك من الأوقات المتاحة ثم تأكيد الحجز.</div>
+                </div>
+                <div class="faq-inline-item">
+                  <div class="faq-inline-q"><i class="fas fa-question" style="color:var(--primary);font-size:12px;width:20px;"></i> <span data-i18n="faqCancelQ">كيف ألغي موعداً؟</span></div>
+                  <div class="faq-inline-a" data-i18n="faqCancelA">يمكنك إلغاء الموعد من خلال صفحة المواعيد الخاصة بك، اختر الموعد ثم اضغط على إلغاء.</div>
+                </div>
+                <div class="faq-inline-item">
+                  <div class="faq-inline-q"><i class="fas fa-question" style="color:var(--primary);font-size:12px;width:20px;"></i> <span data-i18n="faqRescheduleQ">كيف أعد جدولة موعد؟</span></div>
+                  <div class="faq-inline-a" data-i18n="faqRescheduleA">يمكنك إعادة جدولة الموعد من خلال الضغط على خيار إعادة الجدولة واختيار تاريخ ووقت جديدين.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Privacy Card -->
+            <div class="support-card">
+              <div class="support-card-header">
+                <div class="support-card-icon" style="background:rgba(46,125,50,0.12);color:#2E7D32;"><i class="fas fa-shield-alt"></i></div>
+                <h4 data-i18n="privacyTitle">سياسة الخصوصية</h4>
+              </div>
+              <div class="support-card-body" id="support-privacy-body">
+                <p style="font-size:13px;line-height:1.8;color:var(--text-secondary);margin:0;" data-i18n="privacyBody">
+                  نحن نلتزم بحماية خصوصية بياناتك الشخصية. جميع المعلومات التي تقدمها عبر المنصة تُستخدم فقط لغرض حجز المواعيد الطبية والتواصل مع الأطباء. لا يتم مشاركة بياناتك مع أطراف ثالثة دون موافقتك. لديك الحق في طلب حذف بياناتك في أي وقت.
+                </p>
+              </div>
+            </div>
+
+            <!-- Terms Card -->
+            <div class="support-card">
+              <div class="support-card-header">
+                <div class="support-card-icon" style="background:rgba(220,38,38,0.12);color:#dc2626;"><i class="fas fa-file-contract"></i></div>
+                <h4 data-i18n="termsTitle">شروط الاستخدام</h4>
+              </div>
+              <div class="support-card-body" id="support-terms-body">
+                <p style="font-size:13px;line-height:1.8;color:var(--text-secondary);margin:0;" data-i18n="termsBody">
+                  باستخدامك لهذه المنصة، فإنك توافق على الالتزام بالشروط والأحكام التالية. جميع المواعيد ملزمة للطرفين. يجب إلغاء الموعد قبل 24 ساعة على الأقل. المنصة غير مسؤولة عن أي تأخير من قبل الطبيب أو المريض. يحق للإدارة تعديل هذه الشروط في أي وقت.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECURITY SECTION -->
+      <div class="doc-section" id="doc-section-security">
+        <div class="doc-card">
+          <div class="doc-card-header">
+            <h3 data-i18n="docSecurity"><i class="fas fa-shield-halved"></i> الأمان وكلمة المرور</h3>
+          </div>
+          <div class="doc-security">
+            <div class="doc-setting-item" style="cursor:default;">
+              <div class="doc-setting-icon"><i class="fas fa-shield-check"></i></div>
+              <div class="doc-setting-info">
+                <span class="doc-setting-label" data-i18n="accountStatus">حالة الحساب</span>
+                <span class="doc-setting-desc" id="doc-security-status" data-i18n="activeApproved">نشط ومعتمد</span>
+              </div>
+              <span class="badge badge-success" style="background:var(--success-light);color:var(--success-dark);" data-i18n="secure">آمن</span>
+            </div>
+            <div class="doc-setting-item" style="cursor:default;">
+              <div class="doc-setting-icon"><i class="fas fa-key"></i></div>
+              <div class="doc-setting-info">
+                <span class="doc-setting-label" data-i18n="lastPasswordChange">آخر تغيير لكلمة المرور</span>
+                <span class="doc-setting-desc" data-i18n="notAvailable">غير متاح</span>
+              </div>
+            </div>
+            <p style="font-size:12px;color:var(--text-secondary);margin-top:16px;padding:10px 14px;background:var(--gray-50);border-radius:8px;" data-i18n="passwordManagementNote">
+              <i class="fas fa-info-circle" style="color:var(--primary);"></i> لإدارة كلمة المرور، يرجى استخدام لوحة الإدارة
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Bottom navigation (mobile) -->
+  <nav class="doc-bottom-nav">
+    <button class="doc-bnav-item active" data-doc-section="home" onclick="switchDoctorSection('home')">
+      <i class="fas fa-house"></i>
+      <span data-i18n="docHome">الرئيسية</span>
+    </button>
+    <button class="doc-bnav-item" data-doc-section="messages" onclick="switchDoctorSection('messages')">
+      <i class="fas fa-comment-dots"></i>
+      <span data-i18n="docMessages">الرسائل</span>
+    </button>
+    <button class="doc-bnav-item" data-doc-section="notifications" onclick="switchDoctorSection('notifications')">
+      <span class="doc-bnav-icon-wrap">
+        <i class="fas fa-bell"></i>
+        <span class="doc-bnav-badge" id="doc-bnav-notif-badge" style="display:none;">0</span>
+      </span>
+      <span data-i18n="docNotifs">الإشعارات</span>
+    </button>
+    <button class="doc-bnav-item" data-doc-section="profile" onclick="switchDoctorSection('profile')">
+      <i class="fas fa-user"></i>
+      <span data-i18n="navAccount">الحساب</span>
+    </button>
+  </nav>
+</div>
+
+<!-- ============ DOCTOR MOBILE OVERLAY ============ -->
+<div class="doc-sidebar-overlay" id="doc-sidebar-overlay" onclick="toggleDocSidebar()"></div>
+
+<!-- ============ ADMIN DASHBOARD ============ -->
+<div class="dashboard" id="admin-dashboard">
+  <div class="admin-layout">
+    <!-- Sidebar -->
+    <nav class="admin-sidebar" id="admin-sidebar">
+      <div class="admin-sidebar-header">
+        <div class="admin-sidebar-logo"><img src="images/logo.png" alt="MYDOC" class="sidebar-logo-img"></div>
+        <div>
+          <div class="admin-sidebar-brand">MYDOC</div>
+          <div class="admin-sidebar-sub" data-i18n="adminPanel">لوحة الإدارة</div>
+        </div>
+      </div>
+      <div class="admin-sidebar-nav">
+        <button class="admin-nav-item active" data-section="dashboard" onclick="switchAdminSection('dashboard')" title="لوحة التحكم" data-i18n-title="adminDashboard">
+          <div class="admin-nav-icon"><i class="fas fa-chart-pie"></i></div>
+          <span class="admin-nav-label" data-i18n="adminDashboard">لوحة التحكم</span>
+        </button>
+        <button class="admin-nav-item" data-section="doctors" onclick="switchAdminSection('doctors')" title="الأطباء" data-i18n-title="adminDoctors">
+          <div class="admin-nav-icon"><i class="fas fa-user-md"></i></div>
+          <span class="admin-nav-label" data-i18n="adminDoctors">الأطباء</span>
+          <span class="admin-nav-badge" id="admin-pending-badge">0</span>
+        </button>
+        <button class="admin-nav-item" data-section="patients" onclick="switchAdminSection('patients')" title="المرضى" data-i18n-title="adminPatients">
+          <div class="admin-nav-icon"><i class="fas fa-user"></i></div>
+          <span class="admin-nav-label" data-i18n="adminPatients">المرضى</span>
+        </button>
+        <button class="admin-nav-item" data-section="clinics" onclick="switchAdminSection('clinics')" title="العيادات" data-i18n-title="adminClinics">
+          <div class="admin-nav-icon"><i class="fas fa-hospital"></i></div>
+          <span class="admin-nav-label" data-i18n="adminClinics">العيادات</span>
+        </button>
+        <button class="admin-nav-item" data-section="appointments" onclick="switchAdminSection('appointments')" title="الحجوزات" data-i18n-title="adminAppointments">
+          <div class="admin-nav-icon"><i class="fas fa-calendar-check"></i></div>
+          <span class="admin-nav-label" data-i18n="adminAppointments">الحجوزات</span>
+        </button>
+        <button class="admin-nav-item" data-section="messages" onclick="switchAdminSection('messages')" title="الرسائل" data-i18n-title="adminMessages">
+          <div class="admin-nav-icon"><i class="fas fa-comment-dots"></i></div>
+          <span class="admin-nav-label" data-i18n="adminMessages">الرسائل</span>
+        </button>
+        <button class="admin-nav-item" data-section="complaints" onclick="switchAdminSection('complaints')" title="الشكاوى" data-i18n-title="adminComplaints">
+          <div class="admin-nav-icon"><i class="fas fa-flag"></i></div>
+          <span class="admin-nav-label" data-i18n="adminComplaints">الشكاوى</span>
+        </button>
+        <button class="admin-nav-item" data-section="content" onclick="switchAdminSection('content')" title="المحتوى" data-i18n-title="adminContent">
+          <div class="admin-nav-icon"><i class="fas fa-file-lines"></i></div>
+          <span class="admin-nav-label" data-i18n="adminContent">المحتوى</span>
+        </button>
+        <button class="admin-nav-item" data-section="activity" onclick="switchAdminSection('activity')" title="النشاطات" data-i18n-title="adminActivity">
+          <div class="admin-nav-icon"><i class="fas fa-clock-rotate-left"></i></div>
+          <span class="admin-nav-label" data-i18n="adminActivity">النشاطات</span>
+        </button>
+        <button class="admin-nav-item" data-section="system" onclick="switchAdminSection('system')" title="النظام" data-i18n-title="adminSystem">
+          <div class="admin-nav-icon"><i class="fas fa-server"></i></div>
+          <span class="admin-nav-label" data-i18n="adminSystem">النظام</span>
+        </button>
+      </div>
+      <div class="admin-sidebar-footer">
+        <div class="admin-admin-info">
+          <div class="admin-admin-avatar"><i class="fas fa-shield-halved"></i></div>
+          <div>
+            <div class="admin-admin-name" id="admin-sidebar-name" data-i18n="systemAdmin">مدير النظام</div>
+            <div class="admin-admin-role">Super Admin</div>
+          </div>
+        </div>
+        <button class="admin-nav-item" onclick="logout()"><div class="admin-nav-icon" style="background:var(--danger-light);color:var(--danger);"><i class="fas fa-right-from-bracket"></i></div><span class="admin-nav-label" data-i18n="navLogout">خروج</span></button>
+      </div>
+    </nav>
+
+    <!-- Main -->
+    <main class="admin-main">
+      <!-- Topbar -->
+      <div class="admin-topbar">
+        <button class="admin-toggle" onclick="toggleAdminSidebar()"><i class="fas fa-bars"></i></button>
+        <div>
+          <span style="font-size:13px;color:var(--text-secondary);" id="admin-topbar-section" data-i18n="adminDashboard">لوحة التحكم</span>
+          <h2 class="admin-topbar-title" id="admin-topbar-title" data-i18n="adminWelcome">مرحباً بك في لوحة الإدارة</h2>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;margin-right:auto;">
+          <span style="font-size:13px;color:var(--text-secondary);" id="admin-clock"></span>
+        </div>
+      </div>
+
+      <!-- ===== DASHBOARD SECTION ===== -->
+      <div class="admin-section active" id="section-dashboard">
+        <div class="admin-stats-grid">
+          <div class="admin-stat-card" onclick="switchAdminSection('doctors')">
+            <div class="admin-stat-icon stat-blue"><i class="fas fa-user-md"></i></div>
+            <div class="admin-stat-body">
+              <span class="admin-stat-number" id="stat-doctors">0</span>
+              <span class="admin-stat-label" data-i18n="totalDoctors">إجمالي الأطباء</span>
+              <span class="admin-stat-sub" id="stat-doctors-sub" data-i18n="activeDoctors">0 مفعل</span>
+            </div>
+          </div>
+          <div class="admin-stat-card" onclick="switchAdminSection('patients')">
+            <div class="admin-stat-icon stat-green"><i class="fas fa-user"></i></div>
+            <div class="admin-stat-body">
+              <span class="admin-stat-number" id="stat-patients">0</span>
+              <span class="admin-stat-label" data-i18n="totalPatients">إجمالي المرضى</span>
+              <span class="admin-stat-sub" id="stat-patients-sub" data-i18n="activePatients">0 نشط</span>
+            </div>
+          </div>
+          <div class="admin-stat-card" onclick="switchAdminSection('clinics')">
+            <div class="admin-stat-icon stat-teal"><i class="fas fa-hospital"></i></div>
+            <div class="admin-stat-body">
+              <span class="admin-stat-number" id="stat-clinics">0</span>
+              <span class="admin-stat-label" data-i18n="totalClinics">إجمالي العيادات</span>
+              <span class="admin-stat-sub" id="stat-clinics-sub" data-i18n="activeClinics">0 مفعلة</span>
+            </div>
+          </div>
+          <div class="admin-stat-card" onclick="switchAdminSection('appointments')">
+            <div class="admin-stat-icon stat-purple"><i class="fas fa-calendar-check"></i></div>
+            <div class="admin-stat-body">
+              <span class="admin-stat-number" id="stat-appointments">0</span>
+              <span class="admin-stat-label" data-i18n="totalAppointments">إجمالي الحجوزات</span>
+              <span class="admin-stat-sub" id="stat-appointments-sub" data-i18n="todayAppointments">0 اليوم</span>
+            </div>
+          </div>
+          <div class="admin-stat-card" onclick="switchAdminSection('appointments')">
+            <div class="admin-stat-icon stat-yellow"><i class="fas fa-clock"></i></div>
+            <div class="admin-stat-body">
+              <span class="admin-stat-number" id="stat-pending-appts">0</span>
+              <span class="admin-stat-label" data-i18n="pendingAppointments">حجوزات معلقة</span>
+              <span class="admin-stat-sub" id="stat-monthly" data-i18n="thisMonth">0 هذا الشهر</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+          <div class="admin-card">
+            <div class="admin-card-header"><h3><i class="fas fa-star"></i> <span data-i18n="topSpecs">أكثر التخصصات طلباً</span></h3></div>
+            <div id="admin-top-specs" style="padding:4px 0;" data-i18n="loading">جاري التحميل...</div>
+          </div>
+          <div class="admin-card">
+            <div class="admin-card-header"><h3><i class="fas fa-user-plus"></i> <span data-i18n="recentUsers">آخر المستخدمين</span></h3></div>
+            <div id="admin-recent-users" style="padding:4px 0;" data-i18n="loading">جاري التحميل...</div>
+          </div>
+        </div>
+
+        <div class="admin-card" style="margin-top:16px;">
+          <div class="admin-card-header"><h3><i class="fas fa-trophy"></i> <span data-i18n="topDoctors">الأطباء الأكثر حجزاً</span></h3></div>
+          <div id="admin-top-doctors" style="padding:4px 0;" data-i18n="loading">جاري التحميل...</div>
+        </div>
+      </div>
+
+      <!-- ===== DOCTORS SECTION ===== -->
+      <div class="admin-section" id="section-doctors">
+        <div style="display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap;align-items:center;">
+          <div style="flex:1;min-width:200px;position:relative;">
+            <i class="fas fa-search" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--text-secondary);font-size:14px;"></i>
+            <input type="text" id="admin-doctor-search" placeholder="بحث بالاسم، التخصص، البريد..." data-i18n-placeholder="placeholderSearchDoctor" oninput="loadAdminDoctors()" style="width:100%;padding:10px 40px 10px 14px;border:2px solid var(--gray-200);border-radius:10px;font-size:13px;font-family:inherit;background:var(--card-bg);color:var(--text);outline:none;">
+          </div>
+          <select id="admin-doctor-filter" onchange="loadAdminDoctors()" style="padding:10px 14px;border:2px solid var(--gray-200);border-radius:10px;font-size:13px;background:var(--card-bg);color:var(--text);outline:none;">
+            <option value="all" data-i18n="allCases">جميع الحالات</option>
+            <option value="pending" data-i18n="pending">قيد المراجعة</option>
+            <option value="approved" data-i18n="approved">مفعل</option>
+            <option value="disabled" data-i18n="blocked">معطل</option>
+            <option value="rejected" data-i18n="cancelled">مرفوض</option>
+          </select>
+        </div>
+        <div class="admin-table-container">
+          <table class="admin-table">
+            <thead><tr>
+              <th data-i18n="thName">الاسم</th><th data-i18n="thSerial">الرقم التسلسلي</th><th data-i18n="thEmail">البريد</th><th data-i18n="thSpecialization">التخصص</th><th data-i18n="thCity">المدينة</th><th data-i18n="thClinic">العيادة</th><th data-i18n="thPhone">الهاتف</th><th data-i18n="thDocument">الوثيقة</th><th data-i18n="thStatus">الحالة</th><th data-i18n="thDate">التاريخ</th><th data-i18n="thActions">إجراءات</th>
+            </tr></thead>
+            <tbody id="admin-doctors-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ===== PATIENTS SECTION ===== -->
+      <div class="admin-section" id="section-patients">
+        <div style="display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap;align-items:center;">
+
+          <div style="flex:1;min-width:200px;position:relative;">
+            <i class="fas fa-search" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--text-secondary);font-size:14px;"></i>
+            <input type="text" id="admin-patient-search" placeholder="بحث بالاسم أو البريد..." data-i18n-placeholder="placeholderSearchPatient" oninput="loadAdminPatients()" style="width:100%;padding:10px 40px 10px 14px;border:2px solid var(--gray-200);border-radius:10px;font-size:13px;font-family:inherit;background:var(--card-bg);color:var(--text);outline:none;">
+          </div>
+          <select id="admin-patient-filter" onchange="loadAdminPatients()" style="padding:10px 14px;border:2px solid var(--gray-200);border-radius:10px;font-size:13px;background:var(--card-bg);color:var(--text);outline:none;">
+            <option value="all" data-i18n="allCases">جميع الحالات</option>
+            <option value="active">نشط</option>
+            <option value="disabled">معطل</option>
+          </select>
+        </div>
+        <div class="admin-table-container">
+          <table class="admin-table">
+            <thead><tr>
+              <th>الاسم</th><th>البريد</th><th>الهاتف</th><th>الحالة</th><th>الحجوزات</th><th>التسجيل</th><th>إجراءات</th>
+            </tr></thead>
+            <tbody id="admin-patients-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ===== CLINICS SECTION ===== -->
+      <div class="admin-section" id="section-clinics">
+        <div style="display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap;align-items:center;">
+          <div style="flex:1;min-width:200px;position:relative;">
+            <i class="fas fa-search" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--text-secondary);font-size:14px;"></i>
+            <input type="text" id="admin-clinic-search" placeholder="بحث بالاسم، البريد، الموقع..." data-i18n-placeholder="placeholderSearchClinic" oninput="loadAdminClinics()" style="width:100%;padding:10px 40px 10px 14px;border:2px solid var(--gray-200);border-radius:10px;font-size:13px;font-family:inherit;background:var(--card-bg);color:var(--text);outline:none;">
+          </div>
+          <select id="admin-clinic-filter" onchange="loadAdminClinics()" style="padding:10px 14px;border:2px solid var(--gray-200);border-radius:10px;font-size:13px;background:var(--card-bg);color:var(--text);outline:none;">
+            <option value="all" data-i18n="allCases">جميع الحالات</option>
+            <option value="active">مفعلة</option>
+            <option value="disabled">معطلة</option>
+          </select>
+        </div>
+        <div class="admin-table-container">
+          <table class="admin-table">
+            <thead><tr>
+              <th data-i18n="thName">الاسم</th><th data-i18n="thEmail">البريد</th><th data-i18n="thPhone">الهاتف</th><th data-i18n="thLocation">الموقع</th><th data-i18n="thDoctorsCount">عدد الأطباء</th><th data-i18n="thStatus">الحالة</th><th data-i18n="thDate">التاريخ</th><th data-i18n="thActions">إجراءات</th>
+            </tr></thead>
+            <tbody id="admin-clinics-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ===== APPOINTMENTS SECTION ===== -->
+      <div class="admin-section" id="section-appointments">
+        <div class="admin-card">
+          <div class="admin-card-header"><h3><i class="fas fa-calendar-alt"></i> جميع الحجوزات</h3></div>
+          <div id="admin-appointments-list" style="padding:4px 0;">جاري التحميل...</div>
+        </div>
+      </div>
+
+      <!-- ===== NOTIFICATIONS SECTION ===== -->
+      <div class="admin-section" id="section-notifications">
+        <div class="admin-card" style="margin-bottom:16px;">
+          <div class="admin-card-header"><h3><i class="fas fa-paper-plane"></i> إرسال إشعار</h3></div>
+          <form id="admin-notif-form" style="display:flex;flex-direction:column;gap:12px;padding:4px 0;">
+            <select id="admin-notif-target" style="padding:10px 14px;border:2px solid var(--gray-200);border-radius:10px;font-size:13px;background:var(--card-bg);color:var(--text);outline:none;">
+              <option value="all">جميع المستخدمين</option>
+              <option value="doctors">الأطباء</option>
+              <option value="patients">المرضى</option>
+            </select>
+            <input type="text" id="admin-notif-title" placeholder="عنوان الإشعار" data-i18n-placeholder="placeholderNotifTitle" style="padding:10px 14px;border:2px solid var(--gray-200);border-radius:10px;font-size:13px;background:var(--card-bg);color:var(--text);outline:none;">
+            <textarea id="admin-notif-message" placeholder="نص الإشعار" data-i18n-placeholder="placeholderNotifText" style="padding:10px 14px;border:2px solid var(--gray-200);border-radius:10px;font-size:13px;background:var(--card-bg);color:var(--text);outline:none;min-height:100px;"></textarea>
+            <button type="submit" class="btn btn-primary" data-i18n="sendNotification"><i class="fas fa-paper-plane"></i> إرسال إشعار</button>
+          </form>
+        </div>
+        <div class="admin-card">
+          <div class="admin-card-header"><h3><i class="fas fa-history"></i> الإشعارات السابقة</h3></div>
+          <div id="admin-notif-history" class="notif-list" style="padding:4px 0;"></div>
+        </div>
+      </div>
+
+      <!-- ===== MESSAGES SECTION ===== -->
+      <div class="admin-section" id="section-messages">
+        <div class="admin-card">
+          <div class="admin-card-header"><h3><i class="fas fa-comment-dots"></i> إرسال رسالة</h3></div>
+          <form id="admin-msg-form" style="display:flex;flex-direction:column;gap:12px;">
+            <select id="admin-msg-type" style="padding:10px 14px;border:2px solid var(--gray-200);border-radius:10px;font-size:13px;background:var(--card-bg);color:var(--text);outline:none;">
+              <option value="doctor">طبيب</option>
+              <option value="patient">مريض</option>
+            </select>
+            <input type="number" id="admin-msg-userid" placeholder="رقم المستخدم" data-i18n-placeholder="placeholderUserId" style="padding:10px 14px;border:2px solid var(--gray-200);border-radius:10px;font-size:13px;background:var(--card-bg);color:var(--text);outline:none;">
+            <textarea id="admin-msg-text" placeholder="نص الرسالة" data-i18n-placeholder="placeholderMsgText" style="padding:10px 14px;border:2px solid var(--gray-200);border-radius:10px;font-size:13px;background:var(--card-bg);color:var(--text);outline:none;min-height:80px;"></textarea>
+            <button type="submit" class="btn btn-primary" data-i18n="sendMessage"><i class="fas fa-paper-plane"></i> إرسال</button>
+          </form>
+        </div>
+        <div class="admin-card">
+          <div class="admin-card-header"><h3><i class="fas fa-clock-rotate-left"></i> سجل المراسلات</h3></div>
+          <div id="admin-msg-log" style="padding:4px 0;max-height:300px;overflow-y:auto;">جاري التحميل...</div>
+        </div>
+      </div>
+
+      <!-- ===== COMPLAINTS SECTION ===== -->
+      <div class="admin-section" id="section-complaints">
+        <div style="display:flex;gap:12px;margin-bottom:16px;">
+          <select id="admin-complaint-filter" onchange="loadAdminComplaints()" style="padding:10px 14px;border:2px solid var(--gray-200);border-radius:10px;font-size:13px;background:var(--card-bg);color:var(--text);outline:none;">
+            <option value="all" data-i18n="allComplaints">جميع الشكاوى</option>
+            <option value="open" data-i18n="statusOpen">مفتوحة</option>
+            <option value="closed" data-i18n="statusClosed">مغلقة</option>
+          </select>
+        </div>
+        <div id="admin-complaints-list" style="display:flex;flex-direction:column;gap:12px;">جاري التحميل...</div>
+      </div>
+
+      <!-- ===== CONTENT SECTION ===== -->
+      <div class="admin-section" id="section-content">
+        <div class="admin-card">
+          <div class="admin-card-header"><h3 data-i18n="contentManagement"><i class="fas fa-file-lines"></i> إدارة المحتوى</h3></div>
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <div>
+              <label style="font-size:13px;font-weight:600;display:block;margin-bottom:6px;">تواصل معنا - البريد الإلكتروني</label>
+              <input type="email" id="admin-content-contact-email" style="width:100%;padding:10px;border:2px solid var(--gray-200);border-radius:10px;font-size:13px;background:var(--card-bg);color:var(--text);outline:none;">
+            </div>
+            <div>
+              <label style="font-size:13px;font-weight:600;display:block;margin-bottom:6px;">تواصل معنا - الهاتف</label>
+              <input type="text" id="admin-content-contact-phone" style="width:100%;padding:10px;border:2px solid var(--gray-200);border-radius:10px;font-size:13px;background:var(--card-bg);color:var(--text);outline:none;">
+            </div>
+            <div>
+              <label style="font-size:13px;font-weight:600;display:block;margin-bottom:6px;">تواصل معنا - ساعات الدعم</label>
+              <input type="text" id="admin-content-contact-hours" style="width:100%;padding:10px;border:2px solid var(--gray-200);border-radius:10px;font-size:13px;background:var(--card-bg);color:var(--text);outline:none;">
+            </div>
+            <div>
+              <label style="font-size:13px;font-weight:600;display:block;margin-bottom:6px;">الأسئلة الشائعة (سطر واحد لكل سؤال وإجابة، مفصولة بـ |)</label>
+              <textarea id="admin-content-faq" style="width:100%;padding:10px;border:2px solid var(--gray-200);border-radius:10px;min-height:80px;font-size:13px;background:var(--card-bg);color:var(--text);outline:none;" placeholder="سؤال|جواب"></textarea>
+            </div>
+            <div>
+              <label style="font-size:13px;font-weight:600;display:block;margin-bottom:6px;" data-i18n="privacyPolicy">سياسة الخصوصية</label>
+              <textarea id="admin-content-privacy" style="width:100%;padding:10px;border:2px solid var(--gray-200);border-radius:10px;min-height:100px;font-size:13px;background:var(--card-bg);color:var(--text);outline:none;"></textarea>
+            </div>
+            <div>
+              <label style="font-size:13px;font-weight:600;display:block;margin-bottom:6px;" data-i18n="termsOfUse">شروط الاستخدام</label>
+              <textarea id="admin-content-terms" style="width:100%;padding:10px;border:2px solid var(--gray-200);border-radius:10px;min-height:100px;font-size:13px;background:var(--card-bg);color:var(--text);outline:none;"></textarea>
+            </div>
+            <button class="btn btn-primary" onclick="saveAdminContent()" data-i18n="saveChanges"><i class="fas fa-save"></i> حفظ التغييرات</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== ACTIVITY SECTION ===== -->
+      <div class="admin-section" id="section-activity">
+        <div class="admin-card">
+          <div class="admin-card-header"><h3 data-i18n="activityLog"><i class="fas fa-clock-rotate-left"></i> سجل النشاطات</h3></div>
+          <div id="admin-activity-log" style="padding:4px 0;">جاري التحميل...</div>
+        </div>
+      </div>
+
+      <!-- ===== SYSTEM SECTION ===== -->
+      <div class="admin-section" id="section-system">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+          <div class="admin-card">
+            <div class="admin-card-header"><h3 data-i18n="backup"><i class="fas fa-database"></i> النسخ الاحتياطي</h3></div>
+            <p style="font-size:13px;color:var(--text-secondary);margin-bottom:12px;">إنشاء نسخة احتياطية كاملة من قاعدة البيانات.</p>
+            <button class="btn btn-primary" onclick="createAdminBackup()" data-i18n="btnBackup"><i class="fas fa-cloud-arrow-up"></i> إنشاء نسخة احتياطية</button>
+          </div>
+          <div class="admin-card">
+            <div class="admin-card-header"><h3 data-i18n="exportData"><i class="fas fa-file-export"></i> تصدير البيانات</h3></div>
+            <p style="font-size:13px;color:var(--text-secondary);margin-bottom:12px;">تصدير بيانات الأطباء أو المرضى أو الحجوزات.</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-outline btn-sm" onclick="exportAdminData('doctors')"><i class="fas fa-user-md"></i> الأطباء</button>
+              <button class="btn btn-outline btn-sm" onclick="exportAdminData('patients')"><i class="fas fa-user"></i> المرضى</button>
+              <button class="btn btn-outline btn-sm" onclick="exportAdminData('appointments')"><i class="fas fa-calendar-alt"></i> الحجوزات</button>
+            </div>
+          </div>
+        </div>
+        <div class="admin-card" style="margin-top:16px;">
+          <div class="admin-card-header"><h3 data-i18n="loginAttempts"><i class="fas fa-right-left"></i> محاولات تسجيل الدخول</h3></div>
+          <div id="admin-login-attempts" style="max-height:250px;overflow-y:auto;">جاري التحميل...</div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- ============ CLINIC DASHBOARD ============ -->
+<div class="dashboard" id="clinic-dashboard">
+  <div class="clinic-wrap">
+    <button class="clinic-add-banner" onclick="openClinicAddDoctor()">
+      <span class="clinic-add-banner-ic"><i class="fas fa-user-plus"></i></span>
+      <span class="clinic-add-banner-text" data-i18n="addNewDoctor">إضافة طبيب جديد</span>
+    </button>
+
+    <div class="clinic-stats-row">
+      <div class="clinic-stat-card">
+        <span class="clinic-stat-num" id="clinic-doctor-count">0</span>
+        <span class="clinic-stat-label" data-i18n="totalDoctors">إجمالي الأطباء</span>
+      </div>
+      <div class="clinic-stat-card">
+        <span class="clinic-stat-num accent" id="clinic-online-count">0</span>
+        <span class="clinic-stat-label" data-i18n="availableNowLabel">متاح حالياً</span>
+      </div>
+    </div>
+
+    <div class="clinic-section-head">
+      <h3 data-i18n="clinicDoctorsTitle">أطباء العيادة</h3>
+      <button class="clinic-viewall" onclick="loadClinicDoctors()"><i class="fas fa-rotate"></i> <span data-i18n="refresh">تحديث</span></button>
+    </div>
+    <div id="clinic-doctors-list" class="clinic-doctors-list">
+      <p class="clinic-empty">جاري التحميل...</p>
+    </div>
+
+    <div class="clinic-tip-card">
+      <div class="clinic-tip-ic"><i class="fas fa-lightbulb"></i></div>
+      <p data-i18n="clinicTip">هل تحتاج لمساعدة في تنظيم جداول الأطباء؟ افتح ملف الطبيب لإدارة جدوله ومواعيده ومحادثاته.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CLINIC DOCTOR DETAIL ============ -->
+<div class="dashboard" id="clinic-doctor-detail">
+  <div class="clinic-wrap">
+    <button class="clinic-back-btn" onclick="loadClinicDashboard()"><i class="fas fa-arrow-right"></i> <span data-i18n="backLabel">رجوع</span></button>
+    <div id="cdetail-card"></div>
+    <div class="clinic-section-head" style="margin-top:18px;">
+      <h3><i class="fas fa-calendar-check"></i> <span data-i18n="clinicApptsTitle">المواعيد</span></h3>
+    </div>
+    <div id="cdetail-appts" class="clinic-appts-list"></div>
+  </div>
+</div>
+
+<!-- ============ CLINIC ADD DOCTOR MODAL ============ -->
+<div class="modal-overlay" id="clinic-add-doctor-modal">
+  <div class="modal" style="max-width:520px;">
+    <div class="manual-appt-header">
+      <div class="manual-appt-head-main">
+        <span class="manual-appt-logo"><i class="fas fa-user-plus"></i></span>
+        <div class="manual-appt-head-text">
+          <h3 style="margin:0;" data-i18n="addDoctor">إضافة طبيب</h3>
+          <span class="manual-appt-head-sub" data-i18n="addDoctorSub">أنشئ حساب طبيب جديد في النظام</span>
+        </div>
+      </div>
+      <button class="manual-appt-close" onclick="closeClinicAddDoctor()" aria-label="إغلاق"><i class="fas fa-times"></i></button>
+    </div>
+
+    <form id="clinic-create-doctor-form" class="manual-appt-form" enctype="multipart/form-data">
+      <div class="manual-field">
+        <label class="manual-field-label"><i class="fas fa-user"></i> <span data-i18n="fullName">الاسم الكامل</span></label>
+        <input type="text" id="cdoc-name" class="doc-edit-input" required>
+      </div>
+      <div class="manual-field">
+        <label class="manual-field-label"><i class="fas fa-stethoscope"></i> <span data-i18n="specialization">التخصص</span></label>
+        <input type="text" id="cdoc-specialization" class="doc-edit-input" required>
+      </div>
+      <div class="manual-field">
+        <label class="manual-field-label"><i class="fas fa-phone"></i> <span data-i18n="phone">رقم الهاتف</span></label>
+        <input type="tel" id="cdoc-phone" class="doc-edit-input">
+      </div>
+      <div class="manual-field">
+        <label class="manual-field-label"><i class="fas fa-envelope"></i> <span data-i18n="email">البريد الإلكتروني</span></label>
+        <input type="email" id="cdoc-email" class="doc-edit-input" required dir="ltr">
+      </div>
+      <div class="manual-field">
+        <label class="manual-field-label"><i class="fas fa-lock"></i> <span data-i18n="password">كلمة المرور</span></label>
+        <input type="password" id="cdoc-password" class="doc-edit-input" required dir="ltr">
+      </div>
+      <div class="manual-field">
+        <label class="manual-field-label"><i class="fas fa-map-marker-alt"></i> <span data-i18n="city">المدينة</span></label>
+        <input type="text" id="cdoc-city" class="doc-edit-input">
+      </div>
+      <div class="manual-field">
+        <label class="manual-field-label"><i class="fas fa-info-circle"></i> <span data-i18n="description">وصف مختصر</span></label>
+        <textarea id="cdoc-desc" class="doc-edit-input" rows="2"></textarea>
+      </div>
+      <div class="manual-field">
+        <label class="manual-field-label"><i class="fas fa-certificate"></i> <span data-i18n="certificateProof">شهادة إثبات (صورة الهوية أو الرخصة)</span> <span class="manual-optional">اختياري</span></label>
+        <input type="file" id="cdoc-document" class="doc-edit-input" accept=".pdf,.jpg,.jpeg,.png">
+      </div>
+      <div class="register-note-card">
+        <div class="register-note-icon"><i class="fas fa-hourglass-half"></i></div>
+        <div class="register-note-text">
+          <strong data-i18n="importantNote">ملاحظة هامة:</strong> <span data-i18n="clinicDoctorPendingNote">بعد الإنشاء سيكون حساب الطبيب "قيد المراجعة" حتى توافق عليه الإدارة، تماماً كالتسجيل العادي.</span>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block"><i class="fas fa-check-circle"></i> <span data-i18n="createDoctorBtn">إنشاء الطبيب</span></button>
+    </form>
+  </div>
+</div>
+
+<!-- ============ CLINIC DOCTOR APPOINTMENTS MODAL ============ -->
+<div class="modal-overlay" id="clinic-appts-modal">
+  <div class="modal" style="max-width:560px;">
+    <div class="manual-appt-header">
+      <div class="manual-appt-head-main">
+        <span class="manual-appt-logo"><i class="fas fa-calendar-check"></i></span>
+        <div class="manual-appt-head-text">
+          <h3 style="margin:0;" id="clinic-appts-title" data-i18n="doctorAppointments">مواعيد الطبيب</h3>
+          <span class="manual-appt-head-sub" id="clinic-appts-doctor"></span>
+        </div>
+      </div>
+      <button class="manual-appt-close" onclick="closeModalById('clinic-appts-modal')" aria-label="إغلاق"><i class="fas fa-times"></i></button>
+    </div>
+    <div id="clinic-appts-list" class="clinic-appts-list" style="max-height:60vh;overflow-y:auto;">جاري التحميل...</div>
+  </div>
+</div>
+
+<!-- ============ CLINIC DOCTOR SCHEDULE MODAL ============ -->
+<div class="modal-overlay" id="clinic-schedule-modal">
+  <div class="modal" style="max-width:520px;">
+    <div class="manual-appt-header">
+      <div class="manual-appt-head-main">
+        <span class="manual-appt-logo"><i class="fas fa-clock"></i></span>
+        <div class="manual-appt-head-text">
+          <h3 style="margin:0;" data-i18n="manageSchedule">إدارة الجدول</h3>
+          <span class="manual-appt-head-sub" id="clinic-schedule-doctor"></span>
+        </div>
+      </div>
+      <button class="manual-appt-close" onclick="closeModalById('clinic-schedule-modal')" aria-label="إغلاق"><i class="fas fa-times"></i></button>
+    </div>
+    <form id="clinic-schedule-form" class="manual-appt-form">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div class="manual-field">
+          <label class="manual-field-label" data-i18n="scheduleDate">التاريخ</label>
+          <input type="date" id="csch-date" class="doc-edit-input" required>
+        </div>
+        <div class="manual-field">
+          <label class="manual-field-label" data-i18n="slotDuration">مدة الموعد (دقيقة)</label>
+          <input type="number" id="csch-duration" class="doc-edit-input" value="30" min="5" required>
+        </div>
+        <div class="manual-field">
+          <label class="manual-field-label" data-i18n="startTime">من الساعة</label>
+          <input type="time" id="csch-start" class="doc-edit-input" value="08:00" required>
+        </div>
+        <div class="manual-field">
+          <label class="manual-field-label" data-i18n="endTime">إلى الساعة</label>
+          <input type="time" id="csch-end" class="doc-edit-input" value="17:00" required>
+        </div>
+        <div class="manual-field">
+          <label class="manual-field-label" data-i18n="breakStart">بداية الاستراحة</label>
+          <input type="time" id="csch-break-start" class="doc-edit-input">
+        </div>
+        <div class="manual-field">
+          <label class="manual-field-label" data-i18n="breakEnd">نهاية الاستراحة</label>
+          <input type="time" id="csch-break-end" class="doc-edit-input">
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block"><i class="fas fa-magic"></i> <span data-i18n="generateSlots">توليد المواعيد</span></button>
+    </form>
+    <div id="clinic-schedule-current" class="clinic-appts-list" style="max-height:30vh;overflow-y:auto;margin-top:12px;"></div>
+  </div>
+</div>
+
+<!-- ============ CLINIC MANUAL BOOKING MODAL ============ -->
+<div class="modal-overlay" id="clinic-manual-modal">
+  <div class="modal" style="max-width:450px;">
+    <div class="manual-appt-header">
+      <div class="manual-appt-head-main">
+        <span class="manual-appt-logo"><i class="fas fa-calendar-plus"></i></span>
+        <div class="manual-appt-head-text">
+          <h3 style="margin:0;" data-i18n="addManualAppt">إضافة موعد يدوي</h3>
+          <span class="manual-appt-head-sub" id="clinic-manual-doctor"></span>
+        </div>
+      </div>
+      <button class="manual-appt-close" onclick="closeModalById('clinic-manual-modal')" aria-label="إغلاق"><i class="fas fa-times"></i></button>
+    </div>
+    <form id="clinic-manual-form" class="manual-appt-form">
+      <div class="manual-field">
+        <label class="manual-field-label"><i class="fas fa-user"></i> اسم المريض</label>
+        <input type="text" id="clinic-manual-name" class="doc-edit-input" required placeholder="أدخل اسم المريض">
+      </div>
+      <div class="manual-field">
+        <label class="manual-field-label"><i class="fas fa-phone"></i> رقم الهاتف <span class="manual-optional">اختياري</span></label>
+        <input type="tel" id="clinic-manual-phone" class="doc-edit-input" placeholder="05xxxxxxxx">
+      </div>
+      <div class="manual-field">
+        <label class="manual-field-label"><i class="fas fa-clock"></i> اختر موعدًا متاحًا</label>
+        <select id="clinic-manual-slot" class="doc-edit-input">
+          <option value="">تحميل المواعيد المتاحة...</option>
+        </select>
+        <small class="manual-field-hint">المواعيد تأتي من جدول الطبيب. استخدم "إدارة الجدول" لإضافة مواعيد.</small>
+      </div>
+      <div id="clinic-manual-preview" class="manual-slot-preview" style="display:none;">
+        <i class="fas fa-calendar-check"></i>
+        <span id="clinic-manual-preview-text"></span>
+      </div>
+      <input type="hidden" id="clinic-manual-date">
+      <input type="hidden" id="clinic-manual-time">
+      <div class="manual-field">
+        <label class="manual-field-label"><i class="fas fa-comment"></i> ملاحظات <span class="manual-optional">اختياري</span></label>
+        <textarea id="clinic-manual-notes" class="doc-edit-input" rows="2" placeholder="أي ملاحظات..."></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block"><i class="fas fa-check-circle"></i> تأكيد الإضافة</button>
+    </form>
+  </div>
+</div>
+
+<!-- ============ CLINIC CHAT MODAL ============ -->
+<div class="modal-overlay" id="clinic-chat-modal">
+  <div class="modal" style="max-width:560px;padding:0;overflow:hidden;">
+    <div class="manual-appt-header" style="padding:14px 16px;">
+      <div class="manual-appt-head-main">
+        <button id="clinic-chat-back" class="manual-appt-close" style="display:none;" onclick="clinicChatBack()" aria-label="رجوع"><i class="fas fa-arrow-right"></i></button>
+        <span class="manual-appt-logo"><i class="fas fa-comments"></i></span>
+        <div class="manual-appt-head-text">
+          <h3 style="margin:0;" data-i18n="clinicChatTitle">محادثات الطبيب</h3>
+          <span class="manual-appt-head-sub" id="clinic-chat-sub"></span>
+        </div>
+      </div>
+      <button class="manual-appt-close" onclick="clinicCloseChat()" aria-label="إغلاق"><i class="fas fa-times"></i></button>
+    </div>
+
+    <div id="clinic-chat-list-pane" style="max-height:60vh;overflow-y:auto;min-height:240px;">
+      <div id="clinic-chat-patients"></div>
+    </div>
+
+    <div id="clinic-chat-conv-pane" style="display:none;flex-direction:column;height:62vh;">
+      <div class="clinic-chat-reply-bar">
+        <span id="clinic-chat-reply-status"></span>
+        <button id="clinic-chat-toggle" class="clinic-btn-sm" onclick="clinicToggleReply()"></button>
+      </div>
+      <div id="clinic-chat-messages" class="doc-chat-messages-list" style="flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;"></div>
+      <div class="clinic-chat-input-bar">
+        <label class="clinic-chat-attach" title="إرفاق ملف"><i class="fas fa-paperclip"></i><input type="file" id="clinic-chat-file" accept="image/*,.pdf,.doc,.docx" style="display:none;" onchange="clinicSendChatFile(this)"></label>
+        <input type="text" id="clinic-chat-input" placeholder="اكتب رسالة..." onkeydown="if(event.key==='Enter'){event.preventDefault();clinicSendChat();}">
+        <button class="clinic-chat-send" onclick="clinicSendChat()" aria-label="إرسال"><i class="fas fa-paper-plane"></i></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ADMIN MODAL ============ -->
+<div class="modal-overlay" id="admin-modal">
+  <div class="modal" style="max-width:420px;">
+    <h3 id="admin-modal-title"><i class="fas fa-info-circle"></i> تأكيد العملية</h3>
+    <p id="admin-modal-text" style="font-size:14px;color:var(--text-secondary);margin-bottom:12px;"></p>
+    <div id="admin-modal-extra" style="display:none;margin-bottom:12px;">
+      <textarea id="admin-modal-reason" placeholder="سبب التعطيل (اختياري)" style="width:100%;padding:10px;border:2px solid var(--gray-200);border-radius:10px;min-height:60px;font-size:13px;background:var(--card-bg);color:var(--text);outline:none;"></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeAdminModal()" data-i18n="cancel">إلغاء</button>
+      <button class="btn btn-primary" id="admin-modal-confirm" onclick="confirmAdminAction()" data-i18n="confirm">تأكيد</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SETTINGS PAGE ============ -->
+<div class="dashboard" id="settings-page">
+  <div class="dashboard-header">
+    <h2><i class="fas fa-cog"></i> الإعدادات</h2>
+    <button class="btn btn-outline btn-sm" onclick="closeSettings()"><i class="fas fa-times"></i> إغلاق</button>
+  </div>
+
+  <div class="settings-layout">
+    <div class="settings-sidebar">
+      <button class="settings-sidebar-item active" data-pane="profile" onclick="switchSettingsPane('profile')" data-i18n="navProfile">
+        <i class="fas fa-user-circle"></i> الملف الشخصي
+      </button>
+      <button class="settings-sidebar-item" data-pane="account" onclick="switchSettingsPane('account')" data-i18n="navAccount">
+        <i class="fas fa-id-card"></i> الحساب
+      </button>
+      <button class="settings-sidebar-item" data-pane="appearance" onclick="switchSettingsPane('appearance')" data-i18n="navAppearance">
+        <i class="fas fa-palette"></i> المظهر
+      </button>
+      <button class="settings-sidebar-item" data-pane="support" onclick="switchSettingsPane('support')" data-i18n="navSupport">
+        <i class="fas fa-headset"></i> الدعم
+      </button>
+      <button class="settings-sidebar-item" data-pane="logout-pane" onclick="switchSettingsPane('logout-pane')" style="color:var(--danger);" data-i18n="navLogout">
+        <i class="fas fa-sign-out-alt"></i> تسجيل الخروج
+      </button>
+    </div>
+
+    <div class="settings-content">
+      <!-- Profile -->
+      <div class="settings-pane active" id="pane-profile">
+        <h3><i class="fas fa-user-circle"></i> <span data-i18n="navProfile">الملف الشخصي</span></h3>
+        <div class="settings-card" style="text-align:center;padding:32px;">
+          <div style="width:80px;height:80px;border-radius:50%;background:var(--primary-gradient);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;color:white;font-size:36px;box-shadow:0 4px 16px rgba(37,99,235,0.3);">
+            <i class="fas fa-user"></i>
+          </div>
+          <h4 id="profile-name" style="font-size:18px;font-weight:700;margin-bottom:4px;"></h4>
+          <p id="profile-email" style="color:var(--text-secondary);font-size:13px;"></p>
+          <p id="profile-phone" style="color:var(--text-secondary);font-size:13px;margin-top:2px;"></p>
+        </div>
+      </div>
+
+      <!-- Account -->
+      <div class="settings-pane" id="pane-account">
+        <h3><i class="fas fa-id-card"></i> الحساب</h3>
+        <div class="settings-card">
+          <h4><i class="fas fa-edit"></i> تعديل البيانات</h4>
+          <form id="settings-account-form">
+            <div class="form-group">
+              <label><i class="fas fa-user"></i> الاسم</label>
+              <input type="text" id="sett-name" required>
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-envelope"></i> البريد الإلكتروني</label>
+              <input type="email" id="sett-email" required>
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-phone"></i> رقم الهاتف</label>
+              <input type="tel" id="sett-phone">
+            </div>
+            <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> حفظ التغييرات</button>
+          </form>
+        </div>
+        <div class="settings-card">
+          <h4><i class="fas fa-key"></i> تغيير كلمة المرور</h4>
+          <form id="settings-password-form">
+            <div class="form-group">
+              <label>كلمة المرور الحالية</label>
+              <input type="password" id="sett-current-pw" required>
+            </div>
+            <div class="form-group">
+              <label>كلمة المرور الجديدة</label>
+              <input type="password" id="sett-new-pw" required>
+            </div>
+            <button type="submit" class="btn btn-primary"><i class="fas fa-key"></i> تغيير كلمة المرور</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Appearance -->
+      <div class="settings-pane" id="pane-appearance">
+        <h3><i class="fas fa-palette"></i> المظهر</h3>
+        <div class="settings-card">
+          <div class="setting-item">
+            <span><i class="fas fa-moon"></i> الوضع الليلي</span>
+            <label class="switch"><input type="checkbox" id="dark-mode-toggle" onchange="toggleDarkMode()"><span class="slider"></span></label>
+          </div>
+          <div class="setting-item">
+            <span><i class="fas fa-language"></i> اللغة</span>
+            <select id="lang-select" onchange="changeLanguage(this.value)" class="setting-select">
+              <option value="ar">العربية</option>
+              <option value="fr">Français</option>
+              <option value="en">English</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Support -->
+      <div class="settings-pane" id="pane-support">
+        <h3><i class="fas fa-headset"></i> الدعم والمساعدة</h3>
+        <div class="settings-card" style="padding:0;">
+          <div class="support-grid" style="padding:12px;">
+            <div class="support-card" style="box-shadow:none;">
+              <div class="support-card-header" style="padding:14px 16px;">
+                <div class="support-card-icon" style="width:36px;height:36px;font-size:15px;background:rgba(21,101,192,0.12);color:var(--primary);"><i class="fas fa-envelope"></i></div>
+                <h4 style="font-size:14px;">تواصل معنا</h4>
+              </div>
+              <div class="support-card-body" style="padding:12px 16px 16px;">
+                <div class="support-contact-item" style="padding:8px 10px;">
+                  <div class="support-contact-icon" style="width:32px;height:32px;font-size:12px;background:rgba(21,101,192,0.1);color:var(--primary);"><i class="fas fa-envelope"></i></div>
+                  <div class="support-contact-info">
+                    <span class="support-contact-label" style="font-size:11px;">البريد الإلكتروني</span>
+                    <span class="support-contact-value" style="font-size:12px;">mydoc-con@gmail.com</span>
+                  </div>
+                </div>
+                <div class="support-contact-item" style="padding:8px 10px;">
+                  <div class="support-contact-icon" style="width:32px;height:32px;font-size:12px;background:rgba(46,125,50,0.1);color:#2E7D32;"><i class="fas fa-phone"></i></div>
+                  <div class="support-contact-info">
+                    <span class="support-contact-label" style="font-size:11px;">رقم الهاتف</span>
+                    <span class="support-contact-value" style="font-size:12px;">+213-5-62-14-33-20</span>
+                  </div>
+                </div>
+                <div class="support-contact-item" style="padding:8px 10px;">
+                  <div class="support-contact-icon" style="width:32px;height:32px;font-size:12px;background:rgba(139,92,246,0.1);color:#8b5cf6;"><i class="fas fa-clock"></i></div>
+                  <div class="support-contact-info">
+                    <span class="support-contact-label" style="font-size:11px;">ساعات الدعم</span>
+                    <span class="support-contact-value" style="font-size:12px;">من 08:00 إلى 18:00</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="support-card" style="box-shadow:none;">
+              <div class="support-card-header" style="padding:14px 16px;">
+                <div class="support-card-icon" style="width:36px;height:36px;font-size:15px;background:rgba(139,92,246,0.12);color:#8b5cf6;"><i class="fas fa-question-circle"></i></div>
+                <h4 style="font-size:14px;">الأسئلة الشائعة</h4>
+              </div>
+              <div class="support-card-body" style="padding:8px 16px 12px;">
+                <div class="faq-inline-item" style="padding:10px 0;">
+                  <div class="faq-inline-q" style="font-size:12px;"><i class="fas fa-question" style="color:var(--primary);font-size:11px;width:16px;"></i> كيف أحجز موعداً؟</div>
+                  <div class="faq-inline-a" style="font-size:11px;">يمكنك حجز موعد من خلال اختيار الطبيب المتاح وتحديد الوقت المناسب.</div>
+                </div>
+                <div class="faq-inline-item" style="padding:10px 0;">
+                  <div class="faq-inline-q" style="font-size:12px;"><i class="fas fa-question" style="color:var(--primary);font-size:11px;width:16px;"></i> كيف ألغي موعداً؟</div>
+                  <div class="faq-inline-a" style="font-size:11px;">يمكنك إلغاء الموعد من خلال صفحة المواعيد الخاصة بك.</div>
+                </div>
+                <div class="faq-inline-item" style="padding:10px 0;">
+                  <div class="faq-inline-q" style="font-size:12px;"><i class="fas fa-question" style="color:var(--primary);font-size:11px;width:16px;"></i> كيف أعد جدولة موعد؟</div>
+                  <div class="faq-inline-a" style="font-size:11px;">يمكنك إعادة الجدولة باختيار تاريخ ووقت جديدين.</div>
+                </div>
+              </div>
+            </div>
+            <div class="support-card" style="box-shadow:none;">
+              <div class="support-card-header" style="padding:14px 16px;">
+                <div class="support-card-icon" style="width:36px;height:36px;font-size:15px;background:rgba(46,125,50,0.12);color:#2E7D32;"><i class="fas fa-shield-alt"></i></div>
+                <h4 style="font-size:14px;">سياسة الخصوصية</h4>
+              </div>
+              <div class="support-card-body" style="padding:12px 16px 16px;">
+                <p style="font-size:11px;line-height:1.8;color:var(--text-secondary);margin:0;">نحن نلتزم بحماية خصوصية بياناتك الشخصية. جميع المعلومات التي تقدمها عبر المنصة تُستخدم فقط لغرض حجز المواعيد الطبية والتواصل مع الأطباء. لا يتم مشاركة بياناتك مع أطراف ثالثة دون موافقتك.</p>
+              </div>
+            </div>
+            <div class="support-card" style="box-shadow:none;">
+              <div class="support-card-header" style="padding:14px 16px;">
+                <div class="support-card-icon" style="width:36px;height:36px;font-size:15px;background:rgba(220,38,38,0.12);color:#dc2626;"><i class="fas fa-file-contract"></i></div>
+                <h4 style="font-size:14px;">شروط الاستخدام</h4>
+              </div>
+              <div class="support-card-body" style="padding:12px 16px 16px;">
+                <p style="font-size:11px;line-height:1.8;color:var(--text-secondary);margin:0;">باستخدامك لهذه المنصة، فإنك توافق على الالتزام بالشروط والأحكام التالية. جميع المواعيد ملزمة للطرفين. يجب إلغاء الموعد قبل 24 ساعة على الأقل. يحق للإدارة تعديل هذه الشروط في أي وقت.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Logout -->
+      <div class="settings-pane" id="pane-logout-pane">
+        <h3><i class="fas fa-sign-out-alt" style="color:var(--danger);"></i> تسجيل الخروج</h3>
+        <div class="settings-card" style="text-align:center;padding:32px;">
+          <p style="margin-bottom:16px;color:var(--text-secondary);">هل أنت متأكد من تسجيل الخروج؟</p>
+          <button class="btn btn-danger btn-lg" onclick="logout()"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<!-- ============ BOOK MODAL ============ -->
+<div class="modal-overlay" id="book-modal">
+  <div class="modal book-modal">
+    <h3><i class="fas fa-calendar-plus" style="color:var(--primary);"></i> حجز موعد</h3>
+    <p style="margin-bottom:16px;color:var(--text-secondary);font-size:14px;" id="modal-doctor-name"></p>
+    <div id="available-slots" class="available-slots-container"></div>
+    <form id="book-appointment-form">
+      <div id="book-slot-info" class="book-slot-hint" data-i18n="selectDate">اختر الوقت المتاح من الأعلى</div>
+      <div class="form-group" style="margin-top:12px;">
+        <label><i class="fas fa-comment"></i> ملاحظات (اختياري)</label>
+        <textarea id="appointment-notes" placeholder="أي ملاحظات..." style="min-height:50px;"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="close-book-modal" data-i18n="cancel"><i class="fas fa-times"></i> إلغاء</button>
+        <button type="submit" class="btn btn-primary" id="book-confirm-btn" disabled data-i18n="confirm"><i class="fas fa-check-circle"></i> تأكيد الحجز</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ============ OTP VERIFICATION MODAL ============ -->
+<!-- ============ BOOKING CONFIRMATION MODAL ============ -->
+<div class="modal-overlay" id="booking-confirm-modal">
+  <div class="modal" style="max-width:380px;text-align:center;">
+    <div style="font-size:48px;color:#22c55e;margin-bottom:8px;"><i class="fas fa-check-circle"></i></div>
+    <h3 style="margin:0 0 4px;">تم تأكيد حجز الموعد بنجاح</h3>
+    <p style="color:var(--text-secondary);font-size:13px;margin-bottom:16px;" id="confirm-doctor-name"></p>
+    <div style="background:var(--bg);border-radius:10px;padding:16px;margin-bottom:16px;text-align:right;">
+      <p style="margin:4px 0;font-size:13px;"><i class="fas fa-calendar-alt" style="color:var(--primary);width:20px;"></i> <span id="confirm-date"></span></p>
+      <p style="margin:4px 0;font-size:13px;"><i class="fas fa-clock" style="color:var(--primary);width:20px;"></i> <span id="confirm-time"></span></p>
+      <p style="margin:4px 0;font-size:13px;"><i class="fas fa-tag" style="color:var(--primary);width:20px;"></i> الحالة: <span style="color:#22c55e;font-weight:600;">مؤكد</span></p>
+    </div>
+    <button class="btn btn-primary btn-block" onclick="$('booking-confirm-modal').classList.remove('active')">
+      <i class="fas fa-check"></i> تم
+    </button>
+  </div>
+</div>
+
+
+<div class="modal-overlay" id="reschedule-modal">
+  <div class="modal book-modal">
+    <h3><i class="fas fa-calendar-alt" style="color:var(--primary);"></i> إعادة جدولة الموعد</h3>
+    <p style="margin-bottom:12px;color:var(--text-secondary);font-size:13px;">اختر موعداً متاحاً جديداً من القائمة</p>
+    <div id="reschedule-slots" class="available-slots-container" style="max-height:240px;overflow-y:auto;margin-bottom:12px;"></div>
+    <form id="reschedule-form">
+      <input type="hidden" id="reschedule-date" required>
+      <input type="hidden" id="reschedule-time" required>
+      <div id="reschedule-slot-info" class="book-slot-hint">اختر الوقت المتاح من الأعلى</div>
+      <div class="modal-actions" style="margin-top:16px;">
+        <button type="button" class="btn btn-outline" id="close-reschedule-modal"><i class="fas fa-times"></i> إلغاء</button>
+        <button type="submit" class="btn btn-primary" id="reschedule-confirm-btn" disabled><i class="fas fa-check-circle"></i> تأكيد</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ============ MANUAL APPOINTMENT MODAL ============ -->
+<div class="modal-overlay" id="manual-appt-modal">
+  <div class="modal" style="max-width:450px;">
+    <div class="manual-appt-header">
+      <div class="manual-appt-head-main">
+        <span class="manual-appt-logo"><i class="fas fa-calendar-plus"></i></span>
+        <div class="manual-appt-head-text">
+          <h3 style="margin:0;" data-i18n="addManualAppt">إضافة موعد يدوي</h3>
+          <span class="manual-appt-head-sub" data-i18n="addManualApptSub">تسجيل موعد لزيارة مباشرة للعيادة</span>
+        </div>
+      </div>
+      <button class="manual-appt-close" onclick="closeManualApptModal()" aria-label="إغلاق"><i class="fas fa-times"></i></button>
+    </div>
+    <form id="manual-appt-form" class="manual-appt-form">
+      <div class="manual-field">
+        <label class="manual-field-label"><i class="fas fa-user"></i> اسم المريض</label>
+        <input type="text" id="manual-patient-name" class="doc-edit-input" required placeholder="أدخل اسم المريض">
+      </div>
+      <div class="manual-field">
+        <label class="manual-field-label"><i class="fas fa-phone"></i> رقم الهاتف <span class="manual-optional">اختياري</span></label>
+        <input type="tel" id="manual-patient-phone" class="doc-edit-input" placeholder="05xxxxxxxx">
+      </div>
+      <div class="manual-field">
+        <label class="manual-field-label"><i class="fas fa-clock"></i> اختر موعدًا متاحًا</label>
+        <select id="manual-electronic-slot" class="doc-edit-input">
+          <option value="">تحميل المواعيد المتاحة...</option>
+        </select>
+        <small id="manual-slot-help" class="manual-field-hint">اختر موعدًا من القائمة للمتابعة.</small>
+      </div>
+      <div id="manual-slot-preview" class="manual-slot-preview" style="display:none;">
+        <i class="fas fa-calendar-check"></i>
+        <span id="manual-slot-preview-text"></span>
+      </div>
+      <input type="hidden" id="manual-appt-date" required>
+      <input type="hidden" id="manual-appt-time" required>
+      <div class="manual-field">
+        <label class="manual-field-label"><i class="fas fa-comment"></i> ملاحظات <span class="manual-optional">اختياري</span></label>
+        <textarea id="manual-appt-notes" class="doc-edit-input" rows="2" placeholder="أي ملاحظات..."></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block"><i class="fas fa-check-circle"></i> تأكيد الإضافة</button>
+    </form>
+  </div>
+</div>
+
+<!-- ============ STATIC CONTENT MODAL ============ -->
+<div class="modal-overlay" id="static-content-modal">
+  <div class="modal" style="max-width:560px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+      <h3 id="static-modal-title" style="margin:0;"><i class="fas fa-file-lines"></i> <span id="static-modal-title-text"></span></h3>
+      <button class="btn btn-outline btn-sm" onclick="closeStaticContent()"><i class="fas fa-times"></i></button>
+    </div>
+    <div id="static-modal-body" style="font-size:14px;line-height:1.8;color:var(--text);max-height:60vh;overflow-y:auto;"></div>
+  </div>
+</div>
+
+<!-- ============ RATING MODAL ============ -->
+<div class="modal-overlay" id="rating-modal">
+  <div class="modal" style="max-width:400px;text-align:center;">
+    <h3 style="margin-bottom:8px;"><i class="fas fa-star" style="color:#FFB300;"></i> تقييم الطبيب</h3>
+    <p id="rating-doctor-name" style="color:var(--text-secondary);font-size:14px;margin-bottom:16px;"></p>
+    <div id="rating-stars" style="font-size:36px;cursor:pointer;direction:ltr;margin-bottom:16px;color:#ddd;">
+      <i class="far fa-star" data-val="1"></i>
+      <i class="far fa-star" data-val="2"></i>
+      <i class="far fa-star" data-val="3"></i>
+      <i class="far fa-star" data-val="4"></i>
+      <i class="far fa-star" data-val="5"></i>
+    </div>
+    <p id="rating-hint" style="font-size:13px;color:var(--text-secondary);margin-bottom:16px;">اختر عدد النجوم</p>
+    <div class="modal-actions" style="justify-content:center;">
+      <button class="btn btn-outline" onclick="closeRatingModal()"><i class="fas fa-times"></i> إلغاء</button>
+      <button class="btn btn-primary" id="rating-submit-btn" disabled onclick="submitDoctorRating()"><i class="fas fa-check"></i> تأكيد التقييم</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ IMAGE LIGHTBOX ============ -->
+<div class="modal-overlay" id="chat-image-lightbox" onclick="closeChatImageLightbox()">
+  <div style="position:relative;max-width:90vw;max-height:90vh;display:flex;align-items:center;justify-content:center;">
+    <img id="chat-lightbox-img" src="" alt="" style="max-width:90vw;max-height:90vh;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,0.5);">
+    <button onclick="closeChatImageLightbox()" style="position:absolute;top:-40px;right:0;background:none;border:none;color:white;font-size:28px;cursor:pointer;"><i class="fas fa-times-circle"></i></button>
+  </div>
+</div>
+
+<script>
+if ('serviceWorker' in navigator) {
+  (async () => {
+    try {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.map(r => r.unregister()));
+      if ('caches' in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map(k => caches.delete(k)));
+      }
+    } catch (_) {}
+    navigator.serviceWorker.register('sw.js?v=8').catch(() => {});
+  })();
+}
+</script>
+  <script src="app.js?v=22"></script>
+</body>
+</html>
